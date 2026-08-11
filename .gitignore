@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.so
+.installed.cfg
+*.egg-link
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Distribution / packaging
+pip-wheel-metadata/
+
+# pyenv
+.python-version
+
+# Environment variables
+.env
+.env.*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Large model/data files (add back specific ones if needed)
+*.pkl
+*.h5
+*.pt
+*.pth
+*.bin
+*.npy
+*.npz
+*.parquet
+*.feather
+*.csv
+
+# Processed data (usually regeneratable)
+processed_data/
+
+# Results (usually regeneratable)
+results/
+
+# Streamlit cache
+.streamlit/
+
+# Node
+node_modules/
