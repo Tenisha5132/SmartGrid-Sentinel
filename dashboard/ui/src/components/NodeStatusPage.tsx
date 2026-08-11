@@ -98,36 +98,55 @@ export default function NodeStatusPage({ data }: Props) {
       )}
 
       <div className="card" style={{ marginTop:20 }}>
-        <div className="card-title">FL Architecture</div>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:32, padding:'24px 0' }}>
-          {nodes.map(node => (
-            <div key={node.id} style={{ textAlign:'center' }}>
+        <div className="card-title">FL Architecture & Digital Twins</div>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:40, padding:'24px 0', flexWrap:'wrap' }}>
+          {nodes.map((node, i) => (
+            <div key={node.id} style={{ textAlign:'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <div style={{
-                width:64, height:64, borderRadius:'50%',
-                background: node.status === 'online' ? 'var(--teal-dim)' : 'var(--red-dim)',
+                width:110, height:110, borderRadius:'12px',
                 border: `2px solid ${node.status === 'online' ? 'var(--teal)' : 'var(--red)'}`,
-                display:'flex', alignItems:'center', justifyContent:'center',
-                margin:'0 auto 8px', fontSize:'1.5rem',
-              }}>📡</div>
-              <div style={{ fontSize:'0.78rem', fontWeight:600, color:'var(--text-primary)' }}>{node.id}</div>
-              <div style={{ fontSize:'0.68rem', color:'var(--text-muted)' }}>{node.location}</div>
-              {/* connector line hint */}
-              <div style={{ fontSize:'0.65rem', color:'var(--teal)', marginTop:4 }}>
-                {node.accuracy != null ? '↑ ' + (node.accuracy*100).toFixed(1)+'%' : '↑ training'}
+                boxShadow: node.status === 'online' ? '0 0 15px rgba(45,212,191,0.2)' : '0 0 15px rgba(248,113,113,0.2)',
+                margin:'0 auto 12px', overflow:'hidden', position: 'relative'
+              }}>
+                <img 
+                  src={`/images/substation_${i + 1}.png`} 
+                  alt={node.id}
+                  style={{ width:'100%', height:'100%', objectFit:'cover', filter: node.status === 'offline' ? 'grayscale(80%)' : 'none' }}
+                />
+                <div style={{
+                  position: 'absolute', bottom: 4, right: 4, 
+                  background: 'rgba(0,0,0,0.7)', padding: '2px 6px', 
+                  borderRadius: 4, fontSize: '0.6rem', color: node.status === 'online' ? 'var(--teal)' : 'var(--red)'
+                }}>
+                  {node.status.toUpperCase()}
+                </div>
+              </div>
+              <div style={{ fontSize:'0.85rem', fontWeight:600, color:'var(--text-primary)' }}>{node.id}</div>
+              <div style={{ fontSize:'0.7rem', color:'var(--text-muted)' }}>{node.location}</div>
+              <div style={{ fontSize:'0.7rem', color:'var(--teal)', marginTop:6, background: 'var(--teal-dim)', padding: '2px 8px', borderRadius: 10 }}>
+                {node.accuracy != null ? '↑ FL Sync: ' + (node.accuracy*100).toFixed(1)+'%' : '↑ connecting...'}
               </div>
             </div>
           ))}
-          <div style={{ textAlign:'center' }}>
+
+          {/* Central Server */}
+          <div style={{ textAlign:'center', marginLeft: 20 }}>
             <div style={{
-              width:72, height:72, borderRadius:12,
-              background:'var(--blue-dim)', border:'2px solid var(--blue)',
-              display:'flex', alignItems:'center', justifyContent:'center',
-              margin:'0 auto 8px', fontSize:'1.6rem',
-            }}>🖧</div>
-            <div style={{ fontSize:'0.78rem', fontWeight:600, color:'var(--blue)' }}>FL Server</div>
-            <div style={{ fontSize:'0.68rem', color:'var(--text-muted)' }}>127.0.0.1:8080</div>
-            <div style={{ fontSize:'0.65rem', color:'var(--text-muted)', marginTop:4 }}>
-              {flRounds} rounds done
+              width:140, height:140, borderRadius:'16px',
+              border:'2px solid var(--blue)',
+              boxShadow: '0 0 25px rgba(96,165,250,0.3)',
+              margin:'0 auto 12px', overflow:'hidden'
+            }}>
+               <img 
+                  src="/images/fl_server.png" 
+                  alt="FL Server"
+                  style={{ width:'100%', height:'100%', objectFit:'cover' }}
+                />
+            </div>
+            <div style={{ fontSize:'0.9rem', fontWeight:700, color:'var(--blue)' }}>Central FL Server</div>
+            <div style={{ fontSize:'0.75rem', color:'var(--text-muted)' }}>127.0.0.1:8080</div>
+            <div style={{ fontSize:'0.75rem', color:'var(--text-primary)', marginTop:6, background: 'var(--blue-dim)', padding: '4px 10px', borderRadius: 12 }}>
+              {flRounds} rounds aggregated
             </div>
           </div>
         </div>
