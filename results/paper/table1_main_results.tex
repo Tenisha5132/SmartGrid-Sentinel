@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Attack-class performance on the shared held-out test set. Values are mean $\pm$ standard deviation over five seeds. $T$ is the calibrated twin threshold; argmax uses the 0.5 decision boundary. For \texttt{local\_only}, $T$ is the mean of the three client-specific thresholds.}
+\label{tab:main-results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Method & Operating point & $T$ & Precision & Recall & F1 & PR-AUC \\
+\midrule
+centralized & argmax & 0.5 & 0.5392 $\pm$ 0.1015 & 0.6336 $\pm$ 0.0099 & 0.5785 $\pm$ 0.0624 & 0.6223 $\pm$ 0.0120 \\
+centralized & dt\_threshold & 0.4999 $\pm$ 0.1025 & 0.5325 $\pm$ 0.1626 & 0.6340 $\pm$ 0.0086 & 0.5686 $\pm$ 0.0974 & 0.6223 $\pm$ 0.0120 \\
+local\_only & argmax & 0.5 & 0.1453 $\pm$ 0.0297 & 0.4903 $\pm$ 0.0394 & 0.2217 $\pm$ 0.0293 & 0.4335 $\pm$ 0.0217 \\
+local\_only & dt\_threshold & 0.6025 $\pm$ 0.1138 & 0.2066 $\pm$ 0.1351 & 0.4906 $\pm$ 0.0418 & 0.2683 $\pm$ 0.0987 & 0.4335 $\pm$ 0.0217 \\
+fedavg\_no\_class\_weights & argmax & 0.5 & 0.9147 $\pm$ 0.0393 & 0.4880 $\pm$ 0.0331 & 0.6350 $\pm$ 0.0205 & 0.6233 $\pm$ 0.0184 \\
+fedavg\_no\_class\_weights & dt\_threshold & 0.0015 $\pm$ 0.0008 & 0.3670 $\pm$ 0.1989 & 0.6668 $\pm$ 0.0175 & 0.4471 $\pm$ 0.1556 & 0.6233 $\pm$ 0.0184 \\
+fedavg\_class\_weights & argmax & 0.5 & 0.8245 $\pm$ 0.0157 & 0.5746 $\pm$ 0.0205 & 0.6770 $\pm$ 0.0165 & 0.6225 $\pm$ 0.0079 \\
+fedavg\_class\_weights & dt\_threshold & 0.1494 $\pm$ 0.0365 & 0.4216 $\pm$ 0.1167 & 0.6581 $\pm$ 0.0070 & 0.5068 $\pm$ 0.0819 & 0.6225 $\pm$ 0.0079 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

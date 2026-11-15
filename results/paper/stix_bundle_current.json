@@ -1,0 +1,787 @@
+{
+  "type": "bundle",
+  "id": "bundle--0f7d9851-7f20-46c6-b39a-c942f2a6edc7",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "created": "2026-11-15T11:57:23.652575Z",
+      "modified": "2026-11-15T11:57:23.652575Z",
+      "name": "SmartGrid Sentinel Autonomous Response Agent",
+      "identity_class": "system",
+      "description": "Deterministic rule-based response agent that isolates and restores smart-grid substations in response to Digital Twin risk alerts.",
+      "x_smartgrid_export": "ara/stix_export.py"
+    },
+    {
+      "type": "course-of-action",
+      "spec_version": "2.1",
+      "id": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "created": "2026-11-15T11:57:23.652575Z",
+      "modified": "2026-11-15T11:57:23.652575Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "Isolate substation",
+      "description": "Transition a substation from normal to isolated when one or more flows exceed the calibrated Digital Twin risk threshold."
+    },
+    {
+      "type": "course-of-action",
+      "spec_version": "2.1",
+      "id": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "created": "2026-11-15T11:57:23.652575Z",
+      "modified": "2026-11-15T11:57:23.652575Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "Restore substation to normal operation",
+      "description": "Return an isolated substation to normal after the configured number of consecutive clean ticks."
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--2414b7c4-501a-4953-b936-f053dd8c741d",
+      "created": "2026-11-15T05:50:34.646009Z",
+      "modified": "2026-11-15T05:50:34.646009Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-A normal -> isolated at tick 1",
+      "description": "risk 0.838 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-1-SUB-A"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-A",
+      "x_smartgrid_tick": 1,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 0.838 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Attack",
+        "confidence": 0.8375629782676697,
+        "risk": 0.8375629782676697
+      },
+      "confidence": 84,
+      "x_smartgrid_risk": 0.8375629782676697
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--e36655ac-73b9-44d0-8b24-51d92effea58",
+      "created": "2026-11-15T05:50:34.647554Z",
+      "modified": "2026-11-15T05:50:34.647554Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-A isolated -> normal at tick 5",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-5-SUB-A"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-A",
+      "x_smartgrid_tick": 5,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--887f0ddb-737e-4eea-8bae-d70d0f921ce6",
+      "created": "2026-11-15T05:50:34.647871Z",
+      "modified": "2026-11-15T05:50:34.647871Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-C normal -> isolated at tick 6",
+      "description": "risk 1.000 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-6-SUB-C"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-C",
+      "x_smartgrid_tick": 6,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 1.000 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Attack",
+        "confidence": 0.999976396560669,
+        "risk": 0.999976396560669
+      },
+      "confidence": 100,
+      "x_smartgrid_risk": 0.999976396560669
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--cb9b5c67-51ba-4b91-ba36-19171d41686a",
+      "created": "2026-11-15T05:50:34.648080Z",
+      "modified": "2026-11-15T05:50:34.648080Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-A normal -> isolated at tick 8",
+      "description": "risk 0.395 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-8-SUB-A"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-A",
+      "x_smartgrid_tick": 8,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 0.395 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Normal",
+        "confidence": 0.6046441197395325,
+        "risk": 0.39535588026046753
+      },
+      "confidence": 60,
+      "x_smartgrid_risk": 0.39535588026046753
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--17867747-c3b4-47c4-8c2e-db7658ef7d1a",
+      "created": "2026-11-15T05:50:34.648227Z",
+      "modified": "2026-11-15T05:50:34.648227Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-B normal -> isolated at tick 8",
+      "description": "risk 0.327 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-8-SUB-B"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-B",
+      "x_smartgrid_tick": 8,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 0.327 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Normal",
+        "confidence": 0.6729847192764282,
+        "risk": 0.3270152807235718
+      },
+      "confidence": 67,
+      "x_smartgrid_risk": 0.3270152807235718
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--21022d65-1f9b-4327-88f7-4bee78237a21",
+      "created": "2026-11-15T05:50:34.648467Z",
+      "modified": "2026-11-15T05:50:34.648467Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-B isolated -> normal at tick 11",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-11-SUB-B"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-B",
+      "x_smartgrid_tick": 11,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--8391ef99-1a38-4555-baa3-aee060ffef1f",
+      "created": "2026-11-15T05:50:34.648632Z",
+      "modified": "2026-11-15T05:50:34.648632Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-C isolated -> normal at tick 12",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-12-SUB-C"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-C",
+      "x_smartgrid_tick": 12,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--6fc7df01-c7ec-4c60-a743-f72b6a5f9ac2",
+      "created": "2026-11-15T05:50:34.648790Z",
+      "modified": "2026-11-15T05:50:34.648790Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-B normal -> isolated at tick 13",
+      "description": "risk 0.628 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-13-SUB-B"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-B",
+      "x_smartgrid_tick": 13,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 0.628 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Attack",
+        "confidence": 0.6283929347991943,
+        "risk": 0.6283928155899048
+      },
+      "confidence": 63,
+      "x_smartgrid_risk": 0.6283928155899048
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--55180364-3625-430e-bdcf-af1e85febcd0",
+      "created": "2026-11-15T05:50:34.648948Z",
+      "modified": "2026-11-15T05:50:34.648948Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-A isolated -> normal at tick 15",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-15-SUB-A"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-A",
+      "x_smartgrid_tick": 15,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--75fe611d-e667-4da7-ad89-a8bbb019271e",
+      "created": "2026-11-15T05:50:34.649085Z",
+      "modified": "2026-11-15T05:50:34.649085Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-C normal -> isolated at tick 15",
+      "description": "risk 1.000 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-15-SUB-C"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-C",
+      "x_smartgrid_tick": 15,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 1.000 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Attack",
+        "confidence": 1.0,
+        "risk": 1.0
+      },
+      "confidence": 100,
+      "x_smartgrid_risk": 1.0
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--3959b014-5cf8-4ce4-a86f-903059fb4619",
+      "created": "2026-11-15T05:50:34.649261Z",
+      "modified": "2026-11-15T05:50:34.649261Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-C isolated -> normal at tick 18",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-18-SUB-C"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-C",
+      "x_smartgrid_tick": 18,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--cbdbfbf1-375d-45ea-a57a-b3018174219b",
+      "created": "2026-11-15T05:50:34.649421Z",
+      "modified": "2026-11-15T05:50:34.649421Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-B isolated -> normal at tick 19",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-19-SUB-B"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-B",
+      "x_smartgrid_tick": 19,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--d93202bc-0569-470d-8f97-203b4dea18ea",
+      "created": "2026-11-15T05:50:34.649562Z",
+      "modified": "2026-11-15T05:50:34.649562Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-C normal -> isolated at tick 19",
+      "description": "risk 0.358 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-19-SUB-C"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-C",
+      "x_smartgrid_tick": 19,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 0.358 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Normal",
+        "confidence": 0.6416642069816589,
+        "risk": 0.35833579301834106
+      },
+      "confidence": 64,
+      "x_smartgrid_risk": 0.35833579301834106
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--8093c18f-2828-4585-a2df-556bc93eaf34",
+      "created": "2026-11-15T05:50:34.649875Z",
+      "modified": "2026-11-15T05:50:34.649875Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-A normal -> isolated at tick 25",
+      "description": "risk 1.000 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-25-SUB-A"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-A",
+      "x_smartgrid_tick": 25,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 1.000 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Attack",
+        "confidence": 0.9999175071716309,
+        "risk": 0.9999175071716309
+      },
+      "confidence": 100,
+      "x_smartgrid_risk": 0.9999175071716309
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--f9d9d7da-e5c5-414a-8e8a-15fa00cf0e20",
+      "created": "2026-11-15T05:50:34.650017Z",
+      "modified": "2026-11-15T05:50:34.650017Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-C isolated -> normal at tick 25",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-25-SUB-C"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-C",
+      "x_smartgrid_tick": 25,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--9c317fad-027c-4a26-b537-169e11d18c2d",
+      "created": "2026-11-15T05:50:34.650192Z",
+      "modified": "2026-11-15T05:50:34.650192Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-A isolated -> normal at tick 28",
+      "description": "3 consecutive clean ticks",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "normal"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-28-SUB-A"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-A",
+      "x_smartgrid_tick": 28,
+      "x_smartgrid_from_state": "isolated",
+      "x_smartgrid_to_state": "normal",
+      "x_smartgrid_reason": "3 consecutive clean ticks",
+      "x_smartgrid_evidence": {
+        "clean_streak": 3
+      }
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--2223fec5-68df-475e-8c34-2c88dd17eb34",
+      "created": "2026-11-15T05:50:34.650328Z",
+      "modified": "2026-11-15T05:50:34.650328Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "name": "SUB-C normal -> isolated at tick 28",
+      "description": "risk 0.295 exceeded threshold 0.081",
+      "labels": [
+        "smartgrid",
+        "ics",
+        "autonomous-response",
+        "isolated"
+      ],
+      "external_references": [
+        {
+          "source_name": "smartgrid-sentinel-ara",
+          "external_id": "tick-28-SUB-C"
+        }
+      ],
+      "x_smartgrid_substation": "SUB-C",
+      "x_smartgrid_tick": 28,
+      "x_smartgrid_from_state": "normal",
+      "x_smartgrid_to_state": "isolated",
+      "x_smartgrid_reason": "risk 0.295 exceeded threshold 0.081",
+      "x_smartgrid_evidence": {
+        "predicted_class": "Normal",
+        "confidence": 0.7054157257080078,
+        "risk": 0.2945842742919922
+      },
+      "confidence": 71,
+      "x_smartgrid_risk": 0.2945842742919922
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--77a7b7b0-0bce-42c8-9710-f9c967c064fc",
+      "created": "2026-11-15T05:50:34.646009Z",
+      "modified": "2026-11-15T05:50:34.646009Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--2414b7c4-501a-4953-b936-f053dd8c741d",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-A response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--86c57b28-9780-4e81-9ce6-c2fa827981c0",
+      "created": "2026-11-15T05:50:34.647554Z",
+      "modified": "2026-11-15T05:50:34.647554Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--e36655ac-73b9-44d0-8b24-51d92effea58",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-A response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--20b01135-bdd1-431d-add1-c4af22d5a18b",
+      "created": "2026-11-15T05:50:34.647871Z",
+      "modified": "2026-11-15T05:50:34.647871Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--887f0ddb-737e-4eea-8bae-d70d0f921ce6",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-C response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bf84834d-592a-490a-9a5d-935444efc73c",
+      "created": "2026-11-15T05:50:34.648080Z",
+      "modified": "2026-11-15T05:50:34.648080Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--cb9b5c67-51ba-4b91-ba36-19171d41686a",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-A response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ca6588fb-f069-4200-9a83-5fed91e233d0",
+      "created": "2026-11-15T05:50:34.648227Z",
+      "modified": "2026-11-15T05:50:34.648227Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--17867747-c3b4-47c4-8c2e-db7658ef7d1a",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-B response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6f774d18-1c6d-4cf5-b721-30c1d7447ae3",
+      "created": "2026-11-15T05:50:34.648467Z",
+      "modified": "2026-11-15T05:50:34.648467Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--21022d65-1f9b-4327-88f7-4bee78237a21",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-B response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b7969fec-3f1e-4576-abda-bd74f7a5a565",
+      "created": "2026-11-15T05:50:34.648632Z",
+      "modified": "2026-11-15T05:50:34.648632Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--8391ef99-1a38-4555-baa3-aee060ffef1f",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-C response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a94cd513-0410-4f56-bc23-ddb54fbde37a",
+      "created": "2026-11-15T05:50:34.648790Z",
+      "modified": "2026-11-15T05:50:34.648790Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--6fc7df01-c7ec-4c60-a743-f72b6a5f9ac2",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-B response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--908adc43-fe87-409c-b690-9fc44721a877",
+      "created": "2026-11-15T05:50:34.648948Z",
+      "modified": "2026-11-15T05:50:34.648948Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--55180364-3625-430e-bdcf-af1e85febcd0",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-A response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--dc6953b2-240b-4c15-87ae-01cc109dca5e",
+      "created": "2026-11-15T05:50:34.649085Z",
+      "modified": "2026-11-15T05:50:34.649085Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--75fe611d-e667-4da7-ad89-a8bbb019271e",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-C response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7e4d14b1-f827-4303-b85b-036ba8bb4076",
+      "created": "2026-11-15T05:50:34.649261Z",
+      "modified": "2026-11-15T05:50:34.649261Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--3959b014-5cf8-4ce4-a86f-903059fb4619",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-C response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2fe1b08d-d3fb-4905-a89c-fdafbf026346",
+      "created": "2026-11-15T05:50:34.649421Z",
+      "modified": "2026-11-15T05:50:34.649421Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--cbdbfbf1-375d-45ea-a57a-b3018174219b",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-B response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--59b7a974-77b1-4821-a2fa-12076eca388d",
+      "created": "2026-11-15T05:50:34.649562Z",
+      "modified": "2026-11-15T05:50:34.649562Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--d93202bc-0569-470d-8f97-203b4dea18ea",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-C response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--263cddc9-a5b2-4a7c-8267-594687c1dd5f",
+      "created": "2026-11-15T05:50:34.649875Z",
+      "modified": "2026-11-15T05:50:34.649875Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--8093c18f-2828-4585-a2df-556bc93eaf34",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-A response action normal -> isolated is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--19f84eed-9975-444d-a446-791629cfd582",
+      "created": "2026-11-15T05:50:34.650017Z",
+      "modified": "2026-11-15T05:50:34.650017Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--f9d9d7da-e5c5-414a-8e8a-15fa00cf0e20",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-C response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--511c3a2a-d655-4f80-b409-8af9d9bfa84b",
+      "created": "2026-11-15T05:50:34.650192Z",
+      "modified": "2026-11-15T05:50:34.650192Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--9c317fad-027c-4a26-b537-169e11d18c2d",
+      "target_ref": "course-of-action--20a18b1c-fc0c-4249-af2e-631e36909b68",
+      "description": "SUB-A response action isolated -> normal is associated with this mitigation course of action."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--90233d01-d56f-4b22-879f-13535705f294",
+      "created": "2026-11-15T05:50:34.650328Z",
+      "modified": "2026-11-15T05:50:34.650328Z",
+      "created_by_ref": "identity--899b7c56-a35f-4ae0-af08-d5e91582627f",
+      "relationship_type": "related-to",
+      "source_ref": "incident--2223fec5-68df-475e-8c34-2c88dd17eb34",
+      "target_ref": "course-of-action--2f5bfe29-6468-43a6-a7d9-97b81d6f80be",
+      "description": "SUB-C response action normal -> isolated is associated with this mitigation course of action."
+    }
+  ]
+}

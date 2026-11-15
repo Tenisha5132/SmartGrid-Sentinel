@@ -1,0 +1,332 @@
+{
+  "Event": {
+    "uuid": "d4106976-566d-4e17-a6bb-8deb30174ec4",
+    "info": "SmartGrid Sentinel Autonomous Response Agent actions",
+    "date": "2026-11-15",
+    "timestamp": "1794721834",
+    "threat_level_id": "3",
+    "analysis": "2",
+    "distribution": "0",
+    "published": false,
+    "publish_timestamp": "0",
+    "Attribute": [
+      {
+        "uuid": "83f23768-1752-4ec2-ab45-b2aa2456168e",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-A normal->isolated at tick 1",
+        "comment": "risk 0.838 exceeded threshold 0.081 | evidence={\"confidence\": 0.8375629782676697, \"predicted_class\": \"Attack\", \"risk\": 0.8375629782676697}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "f08c8fa3-7b02-44fd-9f91-81bd612dd598",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-A isolated->normal at tick 5",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "eeb7bcf9-4e6c-4a52-aba5-8166568526f3",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-C normal->isolated at tick 6",
+        "comment": "risk 1.000 exceeded threshold 0.081 | evidence={\"confidence\": 0.999976396560669, \"predicted_class\": \"Attack\", \"risk\": 0.999976396560669}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "3d8852e5-54d0-4e57-819a-5d3aa4ad5c96",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-A normal->isolated at tick 8",
+        "comment": "risk 0.395 exceeded threshold 0.081 | evidence={\"confidence\": 0.6046441197395325, \"predicted_class\": \"Normal\", \"risk\": 0.39535588026046753}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "236b0f0b-6da4-4b7d-89be-d19a20c80cee",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-B normal->isolated at tick 8",
+        "comment": "risk 0.327 exceeded threshold 0.081 | evidence={\"confidence\": 0.6729847192764282, \"predicted_class\": \"Normal\", \"risk\": 0.3270152807235718}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "f23a42b7-120e-4c7b-8753-89f8a4360987",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-B isolated->normal at tick 11",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "bf54bebf-8a0b-48e2-aed6-f8cc5112b96e",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-C isolated->normal at tick 12",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "cb107105-d2d7-4ca7-97ce-ad2bb9e2e0e3",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-B normal->isolated at tick 13",
+        "comment": "risk 0.628 exceeded threshold 0.081 | evidence={\"confidence\": 0.6283929347991943, \"predicted_class\": \"Attack\", \"risk\": 0.6283928155899048}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "ea088c30-dcba-4319-9752-a440c396698d",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-A isolated->normal at tick 15",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "9ebe8872-3bb2-4a05-8e38-062450fab9f5",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-C normal->isolated at tick 15",
+        "comment": "risk 1.000 exceeded threshold 0.081 | evidence={\"confidence\": 1.0, \"predicted_class\": \"Attack\", \"risk\": 1.0}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "3141423a-c3f1-4ffc-8adc-2305cc995e08",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-C isolated->normal at tick 18",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "32021cd2-ae96-48e4-a303-a82b550007ca",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-B isolated->normal at tick 19",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "de5d6164-9f41-486e-a825-6b81bfbb307e",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-C normal->isolated at tick 19",
+        "comment": "risk 0.358 exceeded threshold 0.081 | evidence={\"confidence\": 0.6416642069816589, \"predicted_class\": \"Normal\", \"risk\": 0.35833579301834106}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "9a85ca95-2f93-4c38-9942-e43c14091bc1",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-A normal->isolated at tick 25",
+        "comment": "risk 1.000 exceeded threshold 0.081 | evidence={\"confidence\": 0.9999175071716309, \"predicted_class\": \"Attack\", \"risk\": 0.9999175071716309}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      },
+      {
+        "uuid": "b0c51ddb-d01a-4d0a-b977-3009af291579",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-C isolated->normal at tick 25",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "a6ba7d43-c61f-41a3-a614-978ab5c202c3",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-A isolated->normal at tick 28",
+        "comment": "3 consecutive clean ticks | evidence={\"clean_streak\": 3}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-normal"
+          }
+        ]
+      },
+      {
+        "uuid": "caaaeb03-3e0e-4b89-a455-2fe3e591d384",
+        "type": "text",
+        "category": "Other",
+        "to_ids": false,
+        "distribution": "0",
+        "timestamp": "1794721834",
+        "value": "SUB-C normal->isolated at tick 28",
+        "comment": "risk 0.295 exceeded threshold 0.081 | evidence={\"confidence\": 0.7054157257080078, \"predicted_class\": \"Normal\", \"risk\": 0.2945842742919922}",
+        "Tag": [
+          {
+            "name": "smartgrid-sentinel"
+          },
+          {
+            "name": "sgs-action-isolated"
+          }
+        ]
+      }
+    ],
+    "Tag": [
+      {
+        "name": "smartgrid-sentinel"
+      },
+      {
+        "name": "autonomous-response-agent"
+      },
+      {
+        "name": "ics"
+      }
+    ]
+  }
+}
