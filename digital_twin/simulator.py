@@ -15,6 +15,7 @@
 # Run: python digital_twin/simulator.py   (after train_baseline.py)
 # =============================================================================
 
+import argparse
 import os
 import sys
 import json
@@ -54,7 +55,15 @@ CALIBRATION_PERCENTILE = 99
 
 
 class DigitalTwin:
-    def __init__(self, checkpoint_path: str = None):
+    def __init__(
+        self,
+        checkpoint_path: str = None,
+        pool_path: str = None,
+        calibration_path: str = None,
+        threshold: float = None,
+        seed: int = SEED,
+        events_path: str = None,
+    ):
         checkpoint_path = checkpoint_path or os.path.join(MODELS_DIR, "centralized_baseline.pt")
         if not os.path.exists(checkpoint_path):
             raise FileNotFoundError(
@@ -63,41 +72,82 @@ class DigitalTwin:
             )
         self.model = SmartGridModelWrapper(client_id="digital-twin")
         self.model.load(checkpoint_path)
+        self.checkpoint_path = checkpoint_path
+        self.seed = int(seed)
+        self.rng = np.random.default_rng(self.seed)
+        self.events_path = events_path or EVENTS_PATH
 
-        full_path = os.path.join(PROCESSED_DIR, "full_processed.csv")
+        full_path = pool_path or os.path.join(PROCESSED_DIR, "full_processed.csv")
         if not os.path.exists(full_path):
             raise FileNotFoundError(f"{full_path} not found. Run preprocessing first.")
         self.pool = pd.read_csv(full_path)
         self.feat_cols = [c for c in self.pool.columns if c != "attack_class"]
+        self.pool_path = full_path
 
-        # Injected-event lookup: {(tick, substation): attack_name}
+        cal_path = calibration_path or full_path
+        self.calibration = pd.read_csv(cal_path)
+        self.calibration_path = cal_path
+
         self.injected = {
             (e["tick"], e["substation"]): e["attack"] for e in DT_INJECTED_EVENTS
         }
 
-        self.calibrated_threshold = self._calibrate_threshold()
+        if threshold is not None:
+            self.calibrated_threshold = float(threshold)
+            self.calibration_n = int(
+                (self.calibration["attack_class"] == NORMAL_ID).sum()
+            )
+            print(f"[DT] Using supplied threshold: {self.calibrated_threshold:.4f}")
+        else:
+            self.calibrated_threshold = self._calibrate_threshold()
+
+        self._class_data = {}
+        self._class_order = {}
+        self._class_pos = {}
 
     def _calibrate_threshold(self) -> float:
-        """Compute a fixed risk threshold from real held-out Normal-class
-        flows (99th percentile of their risk scores). This is what the ARA
-        actually acts on -- see module docstring for why the report's
-        original per-tick relative formula proved too permissive in testing."""
-        normal_rows = self.pool[self.pool["attack_class"] == NORMAL_ID]
-        sample = normal_rows.sample(n=min(5000, len(normal_rows)), random_state=42)
-        X = sample[self.feat_cols].values.astype(np.float32)
+        normal_rows = self.calibration[
+            self.calibration["attack_class"] == NORMAL_ID
+        ]
+        if len(normal_rows) == 0:
+            raise ValueError(f"{self.calibration_path} has no Normal rows")
+        X = normal_rows[self.feat_cols].values.astype(np.float32)
         probs = self.model.predict_proba(X)
         risks = 1.0 - probs[:, NORMAL_ID]
         threshold = float(np.percentile(risks, CALIBRATION_PERCENTILE))
-        print(f"[DT] Calibrated threshold (p{CALIBRATION_PERCENTILE} of "
-              f"{len(sample)} real Normal flows' risk scores): {threshold:.4f}")
+        self.calibration_n = int(len(normal_rows))
+        print(
+            f"[DT] Calibrated threshold (p{CALIBRATION_PERCENTILE} of "
+            f"{len(normal_rows)} validation Normal flows' risk scores): "
+            f"{threshold:.4f}"
+        )
         return threshold
 
     def _sample_flows(self, n: int, class_id: int) -> np.ndarray:
-        subset = self.pool[self.pool["attack_class"] == class_id]
-        if len(subset) == 0:
-            raise ValueError(f"No rows available for class_id={class_id} in processed data.")
-        rows = subset.sample(n=min(n, len(subset)), replace=len(subset) < n, random_state=SEED)
-        return rows[self.feat_cols].values.astype(np.float32)
+        if class_id not in self._class_data:
+            subset = self.pool[self.pool["attack_class"] == class_id]
+            if len(subset) == 0:
+                raise ValueError(
+                    f"No rows available for class_id={class_id} in {self.pool_path}."
+                )
+            data = subset[self.feat_cols].values.astype(np.float32)
+            self._class_data[class_id] = data
+            self._class_order[class_id] = self.rng.permutation(len(data))
+            self._class_pos[class_id] = 0
+
+        data = self._class_data[class_id]
+        order = self._class_order[class_id]
+        pos = self._class_pos[class_id]
+        picked = []
+        while len(picked) < n:
+            if pos >= len(order):
+                self.rng.shuffle(order)
+                pos = 0
+            take = min(n - len(picked), len(order) - pos)
+            picked.extend(order[pos:pos + take].tolist())
+            pos += take
+        self._class_pos[class_id] = pos
+        return data[picked]
 
     def run(self, num_ticks: int = DT_NUM_TICKS, flows_per_tick: int = DT_FLOWS_PER_TICK):
         events = []
@@ -140,15 +190,32 @@ class DigitalTwin:
 
             events.extend(tick_records)
 
-        with open(EVENTS_PATH, "w") as f:
+        os.makedirs(os.path.dirname(os.path.abspath(self.events_path)), exist_ok=True)
+        with open(self.events_path, "w") as f:
             json.dump(events, f, indent=2)
         print(f"\n[DT] Simulation complete: {len(events)} flow events across "
-              f"{num_ticks} ticks. Saved -> {EVENTS_PATH}")
+              f"{num_ticks} ticks. Saved -> {self.events_path}")
         return events
 
 
 if __name__ == "__main__":
-    twin = DigitalTwin()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", default=None)
+    parser.add_argument("--pool", default=None)
+    parser.add_argument("--calibration", default=None)
+    parser.add_argument("--threshold", type=float, default=None)
+    parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument("--events-out", default=EVENTS_PATH)
+    args = parser.parse_args()
+
+    twin = DigitalTwin(
+        checkpoint_path=args.checkpoint,
+        pool_path=args.pool,
+        calibration_path=args.calibration,
+        threshold=args.threshold,
+        seed=args.seed,
+        events_path=args.events_out,
+    )
     events = twin.run()
 
     injected_events = [e for e in events if e["was_injected"]]
