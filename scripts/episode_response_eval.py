@@ -55,7 +55,7 @@ def run_response(alert, restore_after):
 
 
 def evaluate_segment(y, risk, thr, k, n, restore_after, margin):
-    flag = risk >= thr
+    flag = risk > thr
     alert = smooth_alerts(flag, k, n)
     iso, starts = run_response(alert, restore_after)
     eps = attack_episodes(y)
@@ -79,7 +79,7 @@ def evaluate_segment(y, risk, thr, k, n, restore_after, margin):
     return out
 
 
-def evaluate_group(g, k, n, restore_after, margin, dt):
+def evaluate_group(g, k, n, restore_after, margin, dt, thr_col):
     g = g.sort_values(["client", "ts"])
     tot = dict(episodes=0, detected=0, mitigated=0, isolations=0, false_isolations=0,
                ticks=0, normal_ticks=0, iso_ticks=0, iso_ticks_normal=0)
@@ -88,7 +88,7 @@ def evaluate_group(g, k, n, restore_after, margin, dt):
         ts = c["ts"].to_numpy()
         for idx in contiguous_segments(ts):
             seg = c.iloc[idx]
-            thr = seg["thr"].to_numpy() if "thr" in seg else 0.5
+            thr = seg[thr_col].to_numpy()
             r = evaluate_segment(seg["y_true"].to_numpy(), seg["risk"].to_numpy(),
                                  thr, k, n, restore_after, margin)
             for key in tot:
@@ -116,6 +116,7 @@ if __name__ == "__main__":
     ap.add_argument("--restore_after", type=int, nargs="+", default=[3])
     ap.add_argument("--rules", nargs="+", default=["1/1", "2/3", "3/5", "5/10"])
     ap.add_argument("--margin", type=int, default=0)
+    ap.add_argument("--thr_col", default="thr_dt", help="thr_argmax or thr_dt")
     a = ap.parse_args()
     df = pd.read_csv(a.pred)
     rows = []
@@ -123,11 +124,11 @@ if __name__ == "__main__":
         for rule in a.rules:
             k, n = map(int, rule.split("/"))
             for ra in a.restore_after:
-                rows.append(dict(seed=seed, method=method, rule=rule, restore_after=ra,
-                                 **evaluate_group(g, k, n, ra, a.margin, a.dt)))
+                rows.append(dict(seed=seed, method=method, op=a.thr_col, rule=rule, restore_after=ra,
+                                 **evaluate_group(g, k, n, ra, a.margin, a.dt, a.thr_col)))
     res = pd.DataFrame(rows)
     res.to_csv(a.out.replace(".csv", "_per_seed.csv"), index=False)
-    keys = ["method", "rule", "restore_after"]
+    keys = ["method", "op", "rule", "restore_after"]
     num = res.drop(columns=["seed"]).groupby(keys).agg(["mean", "std"])
     num.columns = ["_".join(c) for c in num.columns]
     num.reset_index().to_csv(a.out, index=False)
