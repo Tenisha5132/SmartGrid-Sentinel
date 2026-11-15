@@ -1,0 +1,12 @@
+client,episode,start_time,duration_s,attacked_process,fedavg_class_weights|argmax|detected_seeds,fedavg_class_weights|argmax|median_delay_s,fedavg_class_weights|dt|detected_seeds,fedavg_class_weights|dt|median_delay_s,fedavg_class_weights|max_risk_mean,fedavg_no_class_weights|argmax|detected_seeds,fedavg_no_class_weights|argmax|median_delay_s,fedavg_no_class_weights|dt|detected_seeds,fedavg_no_class_weights|dt|median_delay_s,fedavg_no_class_weights|max_risk_mean,centralized|argmax|detected_seeds,centralized|argmax|median_delay_s,centralized|dt|detected_seeds,centralized|dt|median_delay_s,centralized|max_risk_mean,local_only|argmax|detected_seeds,local_only|argmax|median_delay_s,local_only|dt|detected_seeds,local_only|dt|median_delay_s,local_only|max_risk_mean
+client_A,1,2020-07-10 15:11:04,151,P2,0,,0,,0.00896780496,0,,0,,0.0001866579056,2,4.0,2,4.0,0.545755922,0,,0,,0.00011274814580000002
+client_A,2,2020-07-10 15:40:06,65,P1,0,,1,27.0,0.1291905644,0,,3,7.0,0.0018051743580000002,1,20.0,1,20.0,0.2675704244,5,1.0,5,1.0,0.99267529
+client_A,3,2020-07-10 16:22:04,184,P2,5,149.0,5,149.0,0.9986157179999999,5,149.0,5,149.0,0.730282878,5,149.0,5,149.0,1.0,5,149.0,5,149.0,0.9999991040000001
+client_A,4,2020-07-10 18:21:13,99,P1,5,12.0,5,12.0,1.0,5,14.0,5,12.0,0.96738206,5,11.0,5,11.0,1.0,5,12.0,5,12.0,1.0
+client_A,5,2020-07-10 21:25:03,119,P3,0,,0,,0.10134166480000002,0,,1,45.0,0.00082250834,0,,0,,0.1272220152,2,68.0,2,63.0,0.4220277660000001
+client_A,6,2020-07-10 22:56:03,119,P3,5,10.0,5,9.0,0.9873655319999999,4,12.5,5,2.0,0.6701886920000001,5,0.0,5,0.0,0.99915315,5,10.0,5,10.0,0.9331363420000001
+client_B,1,2020-07-14 01:51:02,110,P1+P2,5,21.0,5,21.0,0.9999979019999999,5,21.0,5,21.0,0.8380477900000001,5,21.0,5,21.0,0.9999999880000001,2,72.0,2,72.0,0.39737386668679997
+client_B,2,2020-07-14 03:53:01,255,P1+P2,5,2.0,5,1.0,1.0,5,4.0,5,2.0,0.9302534339999999,5,4.0,5,4.0,1.0,4,13.0,4,12.5,0.8479232320000001
+client_C,1,2020-07-31 09:54:01,262,P1,5,13.0,5,12.0,1.0,5,15.0,5,11.0,0.9662711380000001,5,12.0,5,12.0,1.0,5,18.0,5,19.0,1.0
+client_C,2,2020-07-31 10:40:00,120,P2+P3,5,0.0,5,0.0,1.0,5,35.0,5,0.0,0.8052615619999999,5,0.0,5,0.0,1.0,5,0.0,5,0.0,1.0
+client_C,3,2020-07-31 11:20:59,262,P1,5,16.0,5,15.0,1.0,5,17.0,5,15.0,0.998473716,5,13.0,5,13.0,1.0,5,15.0,5,15.0,1.0
