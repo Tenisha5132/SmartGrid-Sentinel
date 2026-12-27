@@ -59,6 +59,12 @@ export default function NodeStatusPage({ data }: Props) {
               </span>
             </div>
             <div className="node-stat">
+              <span className="node-stat-label">Attack Recall</span>
+              <span className="node-stat-value" style={{ color:'var(--orange)' }}>
+                {node.attack_recall != null ? (node.attack_recall * 100).toFixed(2) + '%' : '—'}
+              </span>
+            </div>
+            <div className="node-stat">
               <span className="node-stat-label">Last Seen</span>
               <span className="node-stat-value" style={{ fontSize:'0.7rem' }}>
                 {node.last_seen?.slice(0,19) ?? '—'}
@@ -74,7 +80,7 @@ export default function NodeStatusPage({ data }: Props) {
           <div className="card-title">Node Summary (Parsed from logs/client_*.log)</div>
           <table className="data-table">
             <thead>
-              <tr><th>Node ID</th><th>Location</th><th>Type</th><th>Status</th><th>Accuracy</th><th>F1</th><th>Last Seen</th></tr>
+              <tr><th>Node ID</th><th>Location</th><th>Type</th><th>Status</th><th>Accuracy</th><th>F1</th><th>Atk Recall</th><th>Last Seen</th></tr>
             </thead>
             <tbody>
               {nodes.map(n => (
@@ -89,6 +95,7 @@ export default function NodeStatusPage({ data }: Props) {
                   </td>
                   <td style={{ color:'var(--teal)' }}>{n.accuracy != null ? (n.accuracy*100).toFixed(2)+'%' : '—'}</td>
                   <td>{n.f1 != null ? (n.f1*100).toFixed(2)+'%' : '—'}</td>
+                  <td>{n.attack_recall != null ? (n.attack_recall*100).toFixed(2)+'%' : '—'}</td>
                   <td style={{ fontSize:'0.72rem' }}>{n.last_seen?.slice(0,19) ?? '—'}</td>
                 </tr>
               ))}

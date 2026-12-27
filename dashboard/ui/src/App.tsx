@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Activity, Zap, Shield, Radio, GitBranch, Server, RefreshCw, Cpu } from 'lucide-react';
-import { api, FLMetrics, BaselineMetrics, TwinEvent, NodeStatus } from './api';
+import { api, FLMetrics, BaselineMetrics, TwinEvent, ARAAction, NodeStatus } from './api';
 import OverviewPage from './components/OverviewPage';
 import FLTrainingPage from './components/FLTrainingPage';
 import AttackAnalysisPage from './components/AttackAnalysisPage';
@@ -18,17 +18,18 @@ const NAV: { id: Page; icon: React.ReactNode; label: string }[] = [
 ];
 
 const PAGE_META: Record<Page, { title: string; sub: string }> = {
-  'Overview':        { title: '⚡ SmartGrid FL Dashboard',         sub: 'Privacy-Preserving Cyberattack Detection — live data from results/' },
-  'FL Training':     { title: '🔄 Federated Learning Training',    sub: 'Real per-round accuracy & F1 from fl_metrics.json' },
-  'Attack Analysis': { title: '🚨 Attack Analysis',                sub: 'Traffic breakdown & confusion matrix from baseline_metrics.json' },
-  'Digital Twin':    { title: '🔗 Digital Twin Monitor',           sub: 'Simulated smart-grid traffic events from twin_events.json' },
-  'Node Status':     { title: '📡 Substation Node Status',         sub: 'Per-client status parsed from logs/client_*.log' },
+  'Overview':        { title: '⚡ SmartGrid Sentinel Dashboard',  sub: 'Resilient Federated Learning & Digital Twin Security — live from results/' },
+  'FL Training':     { title: '🔄 Federated Learning Training',   sub: 'Per-round accuracy, F1, Attack Recall & PR-AUC from fl_metrics.json' },
+  'Attack Analysis': { title: '🚨 Attack Analysis',               sub: 'Detection breakdown & confusion matrix from baseline_metrics.json & twin_events.json' },
+  'Digital Twin':    { title: '🔗 Digital Twin & ARA Monitor',    sub: 'Calibrated risk stream, IEEE 14-Bus safety & MITRE ICS ARA actions' },
+  'Node Status':     { title: '📡 Substation Node Status',        sub: 'Per-client status parsed from logs/client_*.log' },
 };
 
 export interface AppData {
   fl:       FLMetrics | null;
   baseline: BaselineMetrics | null;
   twin:     TwinEvent[];
+  ara:      ARAAction[];
   nodes:    NodeStatus | null;
   lastUpdated: string;
   loading: boolean;
@@ -38,20 +39,21 @@ export interface AppData {
 export default function App() {
   const [page, setPage]   = useState<Page>('Overview');
   const [data, setData]   = useState<AppData>({
-    fl: null, baseline: null, twin: [], nodes: null,
+    fl: null, baseline: null, twin: [], ara: [], nodes: null,
     lastUpdated: '—', loading: true, apiError: false,
   });
 
   const fetchAll = useCallback(async () => {
     try {
-      const [fl, baseline, twin, nodes] = await Promise.all([
+      const [fl, baseline, twin, ara, nodes] = await Promise.all([
         api.flMetrics(),
         api.baseline(),
-        api.twinEvents(300),
+        api.twinEvents(4500),
+        api.araActions(),
         api.nodeStatus(),
       ]);
       setData({
-        fl, baseline, twin, nodes,
+        fl, baseline, twin, ara, nodes,
         lastUpdated: new Date().toLocaleTimeString(),
         loading: false,
         apiError: false,
@@ -71,7 +73,6 @@ export default function App() {
 
   return (
     <div className="layout">
-      {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-logo">
           <h1><Zap size={18} /> SmartGrid FL</h1>
@@ -98,7 +99,7 @@ export default function App() {
           </div>
           <div className="info-row">
             <Server size={11} style={{color:'var(--text-muted)'}}/>
-            <span>API: localhost:8000</span>
+            <span>API: 127.0.0.1:8000</span>
           </div>
           <div className="info-row">
             <Shield size={11} style={{color:'var(--text-muted)'}}/>
@@ -107,7 +108,6 @@ export default function App() {
         </div>
       </aside>
 
-      {/* Main */}
       <div className="main">
         <header className="topbar">
           <div>

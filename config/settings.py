@@ -1,10 +1,10 @@
 # =============================================================================
 # config/settings.py
 # Central configuration for the SmartGrid Sentinel FL project.
-# Matches the architecture and dataset described in the project report:
-#   - CIC-IDS-2017 traffic dataset (NOT NSL-KDD)
-#   - 77 numerical features, 15 traffic classes
-#   - 3-layer NN: 77 -> Dense(64) -> Dense(32) -> Dense(15) softmax
+# Supports:
+#   - HAI 21.03 ICS dataset (79 physical features, binary Normal/Attack + P1-P3)
+#   - CIC-IDS-2017 network dataset (77 numerical features, 15 traffic classes)
+#   - US ISO (NYISO, CAISO, PJM) + IEEE 14-Bus physics-coupled grid telemetry
 # =============================================================================
 
 import os
@@ -25,7 +25,12 @@ for _dir in [DATASET_DIR, PROCESSED_DIR, RESULTS_DIR, LOGS_DIR, MODELS_DIR]:
 # release (~844 MB total). This project does NOT auto-download them: the
 # official distribution requires a request form, and no automated mirror is
 # used here to avoid distributing the dataset outside its license terms.
-CIC_DATASET_DIR = os.path.join(DATASET_DIR, "cicids2017")
+CIC_DATASET_DIR   = os.path.join(DATASET_DIR, "cicids2017")
+CIC_EXTRACTED_DIR = os.path.join(DATASET_DIR, "MachineLearningCSV", "MachineLearningCVE")
+ISO_DIR           = os.path.join(DATASET_DIR, "iso")
+ISO_PROCESSED_DIR = os.path.join(PROCESSED_DIR, "iso")
+IEEE14_CASE_PATH  = os.path.join(DATASET_DIR, "ieee14", "case14.m")
+FL_GLOBAL_PATH    = os.path.join(MODELS_DIR, "fl_global.pt")
 
 # ── Dataset: HAI (used for the full paper) ───────────────────────────────────
 # HIL-based Augmented ICS Security Dataset (github.com/icsdataset/hai).
@@ -42,12 +47,19 @@ CIC_DATASET_DIR = os.path.join(DATASET_DIR, "cicids2017")
 # perform our own stratified train/test split and client partition on them.
 HAI_DIR = os.path.join(DATASET_DIR, "hai-21.03")
 HAI_LABELED_FILES = ["test1.csv", "test2.csv", "test3.csv", "test4.csv", "test5.csv"]
-# Non-IID client assignment: each client gets whole, distinct source files
-# (real separate experiment runs), not a random pooled split.
-HAI_CLIENT_FILE_MAP = {
-    "client_A": ["test1.csv", "test2.csv"],   # ~162k rows
-    "client_B": ["test3.csv"],                 # ~108k rows
-    "client_C": ["test4.csv", "test5.csv"],   # ~132k rows
+# Non-IID 10-client assignment across HAI capture files (each segment has
+# distinct physical process dynamics and both train & test attack windows).
+HAI_CLIENT_SEGMENTS = {
+    "client_1":  ("test1.csv", 0, 26000),
+    "client_2":  ("test2.csv", 0, 39600),
+    "client_3":  ("test2.csv", 39600, 79200),
+    "client_4":  ("test2.csv", 79200, 118801),
+    "client_5":  ("test3.csv", 0, 78000),
+    "client_6":  ("test3.csv", 78000, 108001),
+    "client_7":  ("test4.csv", 0, 39601),
+    "client_8":  ("test5.csv", 0, 32000),
+    "client_9":  ("test5.csv", 32000, 64000),
+    "client_10": ("test5.csv", 64000, 92401),
 }
 HAI_LABEL_COLS = ["attack", "attack_P1", "attack_P2", "attack_P3"]
 HAI_DROP_COLS = ["time"]
@@ -56,7 +68,7 @@ HAI_DROP_COLS = ["time"]
 # "HAI" for the full paper (current default), "CICIDS" for the digest.
 ACTIVE_DATASET = "HAI"
 
-NUM_CLIENTS = 3   # Substation A, B, C in both datasets
+NUM_CLIENTS = 10  # 10 non-IID smart-grid clients
 
 if ACTIVE_DATASET == "HAI":
     NUM_FEATURES = 79
@@ -103,11 +115,11 @@ else:
 
 # ── Federated Learning ────────────────────────────────────────────────────────
 FL_SERVER_ADDRESS  = "127.0.0.1:8080"
-FL_ROUNDS          = 10     # communication rounds — matches report
-FL_MIN_CLIENTS     = 3
-FL_MIN_AVAILABLE   = 3
-LOCAL_EPOCHS       = 3      # local epochs per client per round — matches report
-LOCAL_BATCH_SIZE   = 512    # matches report
+FL_ROUNDS          = 10     # communication rounds
+FL_MIN_CLIENTS     = 10
+FL_MIN_AVAILABLE   = 10
+LOCAL_EPOCHS       = 3      # local epochs per client per round
+LOCAL_BATCH_SIZE   = 512
 
 # ── Model: 3-layer NN (matches report exactly) ────────────────────────────────
 NN_HIDDEN_LAYERS = [64, 32]
@@ -118,21 +130,23 @@ NN_EPOCHS        = 2        # centralized baseline epochs — matches report
 
 # ── Digital Twin ──────────────────────────────────────────────────────────────
 DT_NUM_TICKS       = 30
-DT_FLOWS_PER_TICK  = 15     # per substation -> 45/tick, 1350 total (matches report)
+DT_FLOWS_PER_TICK  = 15     # per substation -> 150/tick across 10 substations, 4500 total
 DT_RISK_K          = 0.3    # dynamic threshold = mean(conf) + K * std(conf)
+SUBSTATIONS = [f"SUB-{i}" for i in range(1, NUM_CLIENTS + 1)]
 if ACTIVE_DATASET == "HAI":
     DT_INJECTED_EVENTS = [
-        {"tick": 10, "substation": "SUB-A", "attack": "Attack"},
-        {"tick": 15, "substation": "SUB-C", "attack": "Attack"},
-        {"tick": 25, "substation": "SUB-A", "attack": "Attack"},
+        {"tick": 10, "substation": "SUB-1", "attack": "Attack"},
+        {"tick": 15, "substation": "SUB-4", "attack": "Attack"},
+        {"tick": 20, "substation": "SUB-7", "attack": "Attack"},
+        {"tick": 25, "substation": "SUB-10", "attack": "Attack"},
     ]
 else:
     DT_INJECTED_EVENTS = [
-        {"tick": 10, "substation": "SUB-A", "attack": "DDoS"},
-        {"tick": 15, "substation": "SUB-C", "attack": "PortScan"},
-        {"tick": 25, "substation": "SUB-A", "attack": "DDoS"},
+        {"tick": 10, "substation": "SUB-1", "attack": "DDoS"},
+        {"tick": 15, "substation": "SUB-4", "attack": "PortScan"},
+        {"tick": 20, "substation": "SUB-7", "attack": "DoS Hulk"},
+        {"tick": 25, "substation": "SUB-10", "attack": "DDoS"},
     ]
-SUBSTATIONS = ["SUB-A", "SUB-B", "SUB-C"]
 
 # ── Dashboard ─────────────────────────────────────────────────────────────────
 DASHBOARD_PORT     = 8501

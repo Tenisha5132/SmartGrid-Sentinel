@@ -1,0 +1,553 @@
+{
+  "downloaded_at_utc": "2026-12-22T19:25:36.164230+00:00",
+  "date_range": {
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+  },
+  "files": {
+    "nyiso": [
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202401.csv",
+        "sha256": "de33b30f7fc137597a7a9b5c414969ba47a88ffc69dc5ccea481d83ab7ff5a4f"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202402.csv",
+        "sha256": "985cf0a56c839968a1df0809c93674d0c3e72e8dcd3ff461543099ef50aa87e6"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202403.csv",
+        "sha256": "a65dca4ef480aec35c3c2f84d53559c8242966a5cc8739bd5bbea65850418afd"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202404.csv",
+        "sha256": "6586244b7998190c767926a3ec3823064672ac498346ebd3270bb3e5be4f2a8d"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202405.csv",
+        "sha256": "9ed8e520e54815f32244ac6f8014dca0305949a157d721d762a3e7f676fe921e"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202406.csv",
+        "sha256": "a18ba4ba12615894b35898d09a0f63d49498f4f826f336ef95ee63e5a34569d7"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202407.csv",
+        "sha256": "8eb834140b51b2e2ffe9cb0e97084fbdca830596b64c2b305074aaf2e5fb9799"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202408.csv",
+        "sha256": "b81d201bd210705a48047a387c604a5da85a76e9fd7f0d9d597fb8fc984136b4"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202409.csv",
+        "sha256": "d3a4a7b7091b0a943acb1f4e6353b8c4cad03409c14f245ebbd71f6c64e0f46f"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202410.csv",
+        "sha256": "b934eb6be66d2d0c157085b2c2fe0ffa60f1b7db7956d2ef4860dbf1952cbccf"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202411.csv",
+        "sha256": "df37786409f7e77f9252036352289934c9ab075f98dd8f2b66c878a7c2f7ecc5"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_pal_202412.csv",
+        "sha256": "e4d58d936c5039021576f0ea2a6bf0b3fe1c4678f406101e8fdb50cd2523882a"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202401.csv",
+        "sha256": "89d7af28251737ba9838ca6c1c39ce5544431aadc6387a1c976f3ed56644e7fa"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202402.csv",
+        "sha256": "20efaa725a480dfedf8eb9f606f3d4bb292f7877c61a6c750b6826386cf4e5d2"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202403.csv",
+        "sha256": "c777beeb62703c0a06af68dc7c1eaece68b71ffc95204d233201dcae56a80e0e"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202404.csv",
+        "sha256": "9aa6540afa3a729aef1ba159a6abe1ccc4a0e703bfd059f9269312a3ba748349"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202405.csv",
+        "sha256": "268e2aea883d4a456711262621e9afdcf550153d73ed8cdd342de1ba1048f85b"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202406.csv",
+        "sha256": "c45f7b145ab072abae59fdfff2fab46a83aad6b69195a4e040911898b235fd67"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202407.csv",
+        "sha256": "c7889e076b300e973611770a7a2d93b74251b06c242fb1356ee555c140ed00b7"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202408.csv",
+        "sha256": "e50d972fb142b790b09165fea46212e848e61080f19363fe7a01c9e94315dd07"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202409.csv",
+        "sha256": "b07e8943994e05760a1f9649f6e805fe206b79d509c70763819ea3eeb653abab"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202410.csv",
+        "sha256": "33fcd63b3f99c910f529713667ce02e348047b09544df7158a2b1dd791943684"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202411.csv",
+        "sha256": "ad6f1bd5ae180d1d0cdaa67deff19a9ed05e46259ad7ff06aaa40f210745635b"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_rtfuelmix_202412.csv",
+        "sha256": "3682eba35f488d603539924ecd44d8424333629ec66e6f9b14320beded90a8e9"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202401.csv",
+        "sha256": "0acc59bbc07994f138696fd66368735db799921354823b2ff9d3441f1f20d559"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202402.csv",
+        "sha256": "a39073746b3bf729c017dec13ca98e7707f74a82e165ab5bdaa8f64842a54850"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202403.csv",
+        "sha256": "0210979df61f5daf5186188295ba509f1ca2570fff4e94abfa5d24b88e577f2c"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202404.csv",
+        "sha256": "eb624de925fb3d3b2376293f37bbb3ad40992829c42d30aedbff51ad2436eafa"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202405.csv",
+        "sha256": "6e4179c8ead62bd0bdc3c25af3be54158ae788a23e869859ab4ab1aa5601ecc1"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202406.csv",
+        "sha256": "8943dc35d30b21b15d4ed36136aefdd119079773b01a3560ccf7dd3a6b86810b"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202407.csv",
+        "sha256": "8fd5a50611104b99f5cd7dd51b256605428d9437eb4c3a837e748ebf7f81f77a"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202408.csv",
+        "sha256": "90a48c81e1d831cae01784bbd69206e41eae4dd20cb607b383c66ec542a860cc"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202409.csv",
+        "sha256": "a5750b9d8873de57e47fc181654147d3f6dbe54256960ab532b150fb1d8c8885"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202410.csv",
+        "sha256": "5be5b27a0048f2acb03e279a698fbbb98d692d0f3fdf1a9d486e8f3ecf9d9c49"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202411.csv",
+        "sha256": "b7047d3d77f10b6adfe1284c3ac6d0041e49bfcd02efaca7be75440272b1f1de"
+      },
+      {
+        "path": "dataset/iso/nyiso/nyiso_realtime_zone_202412.csv",
+        "sha256": "e5c9e9a020c3e4ec4e168709b76ac20a3fb9ffbdebda015a53fe5fd1b4dcc0fd"
+      }
+    ],
+    "caiso": [
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240101_20240115.csv",
+        "sha256": "b6d40252e28e85f5a671d79dee435ee372053420aacecfd2b87005aab058e8a9"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240116_20240130.csv",
+        "sha256": "78c40b8a91d84bfe5c71151f6a7dd49e87e225aa4132e2256d93f4493aebd64b"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240131_20240214.csv",
+        "sha256": "bd75fde91259f2a56ab59dbdaa90e33b7517de7bf687bc45493913e09a4c9c7c"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240215_20240229.csv",
+        "sha256": "99c632267d8f335074f9e4037b55ca2571daca403f518b5cd25edaf12c8fa13e"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240301_20240315.csv",
+        "sha256": "328553483edd36a8a958ccaf7f0f0dad71e4b094c1e8ee2ef21d825aef20c438"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240316_20240330.csv",
+        "sha256": "4e9ecfc667b551349b0b946bba94882de7c0227a1605e51319d55f3c4095ee83"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240331_20240414.csv",
+        "sha256": "6a8209bac8c8e900fcd59b6538a6165f3d581a5db1c7faaa98099691b0f95038"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240415_20240429.csv",
+        "sha256": "1c7519114dea3fb42ce9dc9c2a3f1fdc4c29fb095393a23f37103e5d5f4c4ff0"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240430_20240514.csv",
+        "sha256": "628c4ddf2b1efe4ea2bc0841f0e60283aa340a643f26fbdc3915080921a85854"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240515_20240529.csv",
+        "sha256": "9820a8c5fbc7b44524719cca3eefaf464b49a8ea90f2aca3978464b04bd5eb69"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240530_20240613.csv",
+        "sha256": "dfaf756ca7c339e3be7b452df09cb356828fdef94e0237d7747300155a87d764"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240614_20240628.csv",
+        "sha256": "d4af5332624bbe816c2e6d2e14fd3f946b08b58c2b060620ecb253e95e44a6e5"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240629_20240713.csv",
+        "sha256": "ed9bc6a8469369ed74c31114d89dcf07e99d875e09c639f2df10e11f2ba5acd2"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240714_20240728.csv",
+        "sha256": "278d3d649a35564b264f7010d6c83ee5de95c151514e3cd7870ca5af4d4aba96"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240729_20240812.csv",
+        "sha256": "f32aabb1e985e95f63644d7f3c9bbaace551cf92d1241ac71f3e3528f7f3e034"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240813_20240827.csv",
+        "sha256": "8d6fe88fdc5b571e84dd4beb0803f24bcd7280b290baf4ea60f827890e732fb8"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240828_20240911.csv",
+        "sha256": "53b94eac872852a8e8f1491e04f90118c4c62939e3a555ca84deaf7872520253"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240912_20240926.csv",
+        "sha256": "3899e7c0c51de3bdad5a0280df5dd8f26f30e9f5816016eb0f6da9ab31134799"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20240927_20241011.csv",
+        "sha256": "63f6a3bb86b8286b56781e47026702c6e5a249a13e27bd45f4b30cd1741531c9"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20241012_20241026.csv",
+        "sha256": "15995cb731331ffb3e87b3993d6df9b04f0a0d17183eaa717a619d22e7582775"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20241027_20241110.csv",
+        "sha256": "a93316d1007d289b7dba00e389f61e808c983d55fcc64bb6815df74efc2d9180"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20241111_20241125.csv",
+        "sha256": "0f461570571b5c77505c3260b4bcd7f5f104ffb11821bd7c9e1fa355b06a77e4"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20241126_20241210.csv",
+        "sha256": "8a3e20771b09912944bf9f4b789e0f874030e28648fdeadcc08396c4387015eb"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20241211_20241225.csv",
+        "sha256": "b72140e720cb02dc2f346df78815fb9dcfd59b688fa3f7d3ab685f0ac1fe2301"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_SLD_FCST_ACTUAL_20241226_20241231.csv",
+        "sha256": "e98eb774c46e178f01ba01adc2f6f94f5d7762a0e311d784892135bb9f4bfd43"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240101_20240105.csv",
+        "sha256": "3995f293d8028063546dee86bfb194e6827a3e01ea746d925b5176f9c922befa"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240106_20240110.csv",
+        "sha256": "b6f9f526e1dad2086075c9c11587e2e4655d630057f99b17f9e93a9c0385f7d2"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240111_20240115.csv",
+        "sha256": "fcf7574c59a9385b1197071342c60e5fdde400acd04d8c8c411332209463c1e6"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240116_20240120.csv",
+        "sha256": "67120ccdfcd96b48880b0409d60f8b39f692759f62f16f8776fed55b601ed54a"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240121_20240125.csv",
+        "sha256": "8dd45f996c9968aff74dc5db4d1d7fca78290bd9be6d1ac30438f354b83b556f"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240126_20240130.csv",
+        "sha256": "4bdcce9af3c7317c0ee4e1dd43b33923e84a778c9d5c17096dea2c767a3a5ab8"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240131_20240204.csv",
+        "sha256": "bfac5c638e5909dda2ef85b39b42bf97c5f0d509864dbfe027bb48374be623b5"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240205_20240209.csv",
+        "sha256": "5bacf03e4aa318df5290b8005037e324f4b90d0c52dc1590a6e46a461b07f562"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240210_20240214.csv",
+        "sha256": "b5af82c6b9bd9e609d8015d7a58028939a1c098fe0922a0885172a0af6499629"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240215_20240219.csv",
+        "sha256": "c10bd518d76102f4a82952a0bc17af6e0b06565b9f71d27dec2df7571169ceed"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240220_20240224.csv",
+        "sha256": "6b77628efdbbe5fcd6653efeb791790fba15f33548b1e488e038acfca6961d21"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240225_20240229.csv",
+        "sha256": "bfc9e9b20af6c1b492195e0e8bdba444cabb479a6ccbf66ec34fed5c7d21a0ab"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240301_20240305.csv",
+        "sha256": "50f7c802f7ec6b676f96f335527b0edd5eb1e4edb32f6698bcbe3a0faf2cdac8"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240306_20240310.csv",
+        "sha256": "840544a70fed26afb85b1da87639bfd2f7b02810c96e28e3eeb04530e533251d"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240311_20240315.csv",
+        "sha256": "d7be7a0892d66b36e6f939734f77599dc0cf9d935410e49c6159d487dd30958e"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240316_20240320.csv",
+        "sha256": "388599333b8e02cde8cf1a53e1bffaac978cb6ec6753101172f04a155edd73d4"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240321_20240325.csv",
+        "sha256": "6d6a39d8613a870be7cb3e5f3de5a8bba4abe9b9b16dfd0e9608613e8d5ff1a8"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240326_20240330.csv",
+        "sha256": "0e8267ba07405c5c4e44f204faa308d4dc4ffd8663b127d58ea25813f12eaf78"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240331_20240404.csv",
+        "sha256": "826ddcd7a20d07dc1a08799188dab5822d85db0391aa3a778620c3e81ebcd202"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240405_20240409.csv",
+        "sha256": "3972c2ee430044665298c4e0d267e42b1d06a9082d60e84f0280e20d6cdcceec"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240410_20240414.csv",
+        "sha256": "0134b8d904b3bfd21b0efbc068eb4af9468cbc70e415610560ce5d0ac9feab68"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240415_20240419.csv",
+        "sha256": "542b00534fdb79a74cdf61fe81c69da0eddd4efd30d8e55eebba5592f00d7dd5"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240420_20240424.csv",
+        "sha256": "e15500163d7ef3e2f0c1744c9bc1c03cccdd97b60a1e10f4a3ccdcbc42123749"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240425_20240429.csv",
+        "sha256": "c52f23a2973776bb694f701638cc3773e6cc59c2abf469bd3cae84af2777e260"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240430_20240504.csv",
+        "sha256": "1ba100c67c4cf726b7854e5942a923b5213f81907f60d7d02ef2412c2da07b0c"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240505_20240509.csv",
+        "sha256": "d0c44ee5efbf1211309539a4c012f0e8732f308ceb91856cd4e7fa58118d0a7a"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240510_20240514.csv",
+        "sha256": "4f80cb1edb6a87ba2b7ed4261ebf8dfd8acac11a2c4dd3b0563831be2b1d4f8b"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240515_20240519.csv",
+        "sha256": "c93d8da3242ef5c30507a8e59264d273935d85bc9ddb94fbe2ed65115a2336a4"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240520_20240524.csv",
+        "sha256": "c722f99260179050daf41f59eb8d1ea8e4258999f5ac68f6cdd721ed64883c29"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240525_20240529.csv",
+        "sha256": "0cfe7fdce39a123778fd9111ff71274d3703ead014a605c1d4ec53aa315c5af6"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240530_20240603.csv",
+        "sha256": "6886fbf93bcc0acfd2e84166f3c4d318fcc0527f9f587a14d1e79a441ddf1564"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240604_20240608.csv",
+        "sha256": "d593e1372831bc61b8450303f13545a80b230425f29ccfe82153d9a1a67f2a6f"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240609_20240613.csv",
+        "sha256": "09effdd219781b102c265096122508016db05741d852f4d051c2b8ef603dfd81"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240614_20240618.csv",
+        "sha256": "e7397e76265b38b3979bc02b5d0502344d6ee625ea89a0e7d63cee57dfae399a"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240619_20240623.csv",
+        "sha256": "dfc2641e37f0826b015020bb8287df04136e9c43d339c7bf04d26d2c578067a6"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240624_20240628.csv",
+        "sha256": "ca2e426fe324b48ad75859d854195b4cc1fe0641bff14c42e6e86d55ac669bab"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240629_20240703.csv",
+        "sha256": "d903727f017936336d74f24093d9aa43a3bde7a447d3320c64b2058b5919238d"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240704_20240708.csv",
+        "sha256": "3b76859fccd4b7699d8527fa89116cd38019dfa4e013ea8d901072fd430a533d"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240709_20240713.csv",
+        "sha256": "a7f1167bf0f729f8fbcaec3a3b69172dcad3b11d55308034dfdd0a9707bf6acf"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240714_20240718.csv",
+        "sha256": "9d6857282d7d46e7740d870268eb18a1e5c5efe57b75a3464abd87362b6b6d9b"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240719_20240723.csv",
+        "sha256": "a6be8ab95204843dc75baaf6ef459f47232940ef16b20b718791d3dcc16fd382"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240724_20240728.csv",
+        "sha256": "bbd351f64fea7c7a04493300d45e4f620ae2045cf91fd687d9389f73b4a89896"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240729_20240802.csv",
+        "sha256": "19fefa1af9ab9c09754803bbc158af45eade72fca0169480e38050e6ae178b24"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240803_20240807.csv",
+        "sha256": "8c1e51e1921080961e6bb98fd760f652faa659bcb0377b0035b0da42c8bc0ae1"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240808_20240812.csv",
+        "sha256": "89e4dc328c3e60c45ed5b982937a63c811b7fd484d13f56148363ca7780517eb"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240813_20240817.csv",
+        "sha256": "0a265b06602ce770723efe6655406b3b95ec1662085b5302536ebfe227bfac40"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240818_20240822.csv",
+        "sha256": "9434d68ad5a9122622e0f70c6570569c67ce88028d83c2c725ba391f3dab8571"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240823_20240827.csv",
+        "sha256": "44d696f7536a48dbb0edd017caec84e5388d1cc83d1e464e4cdf145f619c6f16"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240828_20240901.csv",
+        "sha256": "b830ffc43dffa81fcf426cd5b2112b15d261ba0c1e13a36bd18b0f550cb2574c"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240902_20240906.csv",
+        "sha256": "1ddbaa6e5cedafa023a86372ed49d9560c251f17db280086055db68ee535aa96"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240907_20240911.csv",
+        "sha256": "67c5f28ed1506391e11b6e75cc18ea209b58f124ecc00f464e4f44316cc05fda"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240912_20240916.csv",
+        "sha256": "0e0b7e75a167a81242d1166096cee739f39672cab8b23a0fe51a45525c6a4977"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240917_20240921.csv",
+        "sha256": "8b15c7a7fc433f97852a3061b3da6b77dacf598fd594df83c0bf2f75d2b593a2"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240922_20240926.csv",
+        "sha256": "f0ec26685970a60c3254684b5a0bcffc5aae9fb45905faec93e2f750a9bff265"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20240927_20241001.csv",
+        "sha256": "4c1d83d187fe0a55e363a072e9ea6936c484a6b71b0a0c99b687208d08a58dec"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241002_20241006.csv",
+        "sha256": "080cb7747127a5e74184f3a669070410e4b8778de4b3ac19fdf95d9b210139c0"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241007_20241011.csv",
+        "sha256": "b53cdf651e031d87cfd22cd3d5a862cfef744fa1670f02195492c09490fcfb05"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241012_20241016.csv",
+        "sha256": "d27ad54f9755254b13b9e48ff4442c9943e67c2e7821efc3e0295b11c36ded75"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241017_20241021.csv",
+        "sha256": "7897882aa7f5d1ab87e1a41ebef1515ed0f2a0116dfff362dea11402b9284350"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241022_20241026.csv",
+        "sha256": "2959b025404d8b46df6f0c94e7f69d2d98a79ad27d4b1ea4affc3ccfb7256655"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241027_20241031.csv",
+        "sha256": "a5086a400fa4df456c06a4531445e9dcd466cb834543a8f62e67743f940ea342"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241101_20241105.csv",
+        "sha256": "ece9f861139ba01a5e50d89328f0c7e813d70e923686170f0533fc5c9c495e70"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241106_20241110.csv",
+        "sha256": "2fac1712152879e11d7073fb558ecee755140f87c71a04cdb43beae25fd18f0c"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241111_20241115.csv",
+        "sha256": "9f0be272cb75d2acb9b3e7dc2a8356d8b2ced0b139798a548cf33f864a2d155b"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241116_20241120.csv",
+        "sha256": "d1b42e7a70a145d364f6d952cdfbd21045ed9bd36558168ae76db3798c6f9589"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241121_20241125.csv",
+        "sha256": "8e1371773051e1bdf6ebf3c88679ecbe1c383761b4c3c4ca4b02660995c6d0a4"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241126_20241130.csv",
+        "sha256": "bbd8c9a9c5a38fd17474faf3d9fba05700f2448d4d886d50bc3d5f50550ec815"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241201_20241205.csv",
+        "sha256": "589a762ac9981d6ece2fc6b02034c6f58778bb5558fe22232ca89fb491d82871"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241206_20241210.csv",
+        "sha256": "adebef0090e7d3033f595fcda3ae08f27f6c8643a6ed0dc62494246d00b5cfb5"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241211_20241215.csv",
+        "sha256": "3dd5b461bf7ba99e3cf46e27ae6a680f7e70ac149ee5b5f0d76c91adb1580102"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241216_20241220.csv",
+        "sha256": "75fd5759bfa850836a8500d74159358dbecdbf73cb149fb43e43f78f17d6294d"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241221_20241225.csv",
+        "sha256": "72a000a3cf7da93796f56b0706119cd74649e4cfcc072630ae085708c067e849"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241226_20241230.csv",
+        "sha256": "c95df5d944924b7eee1abc202645146183df50c5756122fa185a1d51bd8d3321"
+      },
+      {
+        "path": "dataset/iso/caiso/caiso_PRC_INTVL_LMP_RTM_20241231_20241231.csv",
+        "sha256": "6056d3ccacb2a958bb07bce1fc1f3c976594520523e0b6a686050adecac29c73"
+      }
+    ]
+  }
+}

@@ -21,23 +21,26 @@ from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config.settings import (
-    DATASET_DIR, PROCESSED_DIR, MODELS_DIR, CIC_LABEL_MAP,
-    DROP_DUPLICATE_COLS, NON_FEATURE_COLS, NUM_CLIENTS, NUM_FEATURES,
+    DATASET_DIR, CIC_DATASET_DIR, CIC_EXTRACTED_DIR, PROCESSED_DIR, MODELS_DIR,
+    CIC_LABEL_MAP, DROP_DUPLICATE_COLS, NON_FEATURE_COLS, NUM_CLIENTS, NUM_FEATURES,
 )
 
-SCALER_PATH = os.path.join(MODELS_DIR, "scaler.pkl")
-FEATURE_LIST_PATH = os.path.join(MODELS_DIR, "feature_columns.txt")
+SCALER_PATH = os.path.join(MODELS_DIR, "cic_scaler.pkl")
+FEATURE_LIST_PATH = os.path.join(MODELS_DIR, "cic_feature_columns.txt")
 
 
 def load_raw() -> pd.DataFrame:
-    """Load and concatenate all CIC-IDS-2017 daily CSVs found in DATASET_DIR."""
-    csv_paths = sorted(glob.glob(os.path.join(DATASET_DIR, "*.csv")))
+    """Load and concatenate all CIC-IDS-2017 daily CSVs found on disk."""
+    csv_paths = []
+    for candidate_dir in (CIC_DATASET_DIR, CIC_EXTRACTED_DIR, DATASET_DIR):
+        found = sorted(glob.glob(os.path.join(candidate_dir, "*.csv")))
+        if found:
+            csv_paths = found
+            break
     if not csv_paths:
         raise FileNotFoundError(
-            f"No CSVs found in {DATASET_DIR}.\n"
-            "Download the 8 official CIC-IDS-2017 CSVs from the UNB CIC "
-            "distribution (request form required) and place them, unmodified, "
-            f"in {DATASET_DIR} before running this script."
+            f"No CIC-IDS-2017 CSVs found in {CIC_DATASET_DIR}, {CIC_EXTRACTED_DIR}, or {DATASET_DIR}.\n"
+            "Download MachineLearningCSV.zip from UNB CIC and extract it into dataset/cicids2017/."
         )
     print(f"[LOAD] Found {len(csv_paths)} CSV file(s):")
     frames = []
@@ -97,7 +100,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def scale_and_split(df: pd.DataFrame):
-    """Standardize the 77 numeric features and stratified 80/20 split."""
+    """Stratified 80/20 split FIRST, then fit StandardScaler ONLY on X_train."""
     feat_cols = [c for c in df.columns if c not in NON_FEATURE_COLS + ["attack_class"]]
 
     if len(feat_cols) != NUM_FEATURES:
@@ -107,9 +110,16 @@ def scale_and_split(df: pd.DataFrame):
     X = df[feat_cols].astype(np.float64).values
     y = df["attack_class"].values
 
-    print(f"\n[STEP 6] Scaling {X.shape[1]} features with StandardScaler")
+    print("\n[STEP 6] Stratified 80/20 train/test split (before scaling)")
+    X_train_raw, X_test_raw, y_train, y_test = train_test_split(
+        X, y, test_size=0.20, stratify=y, random_state=42
+    )
+    print(f"  Train: {len(X_train_raw):,} | Test: {len(X_test_raw):,}")
+
+    print(f"\n[STEP 7] Fitting StandardScaler ONLY on X_train ({X_train_raw.shape[1]} features)")
     scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
+    X_train = scaler.fit_transform(X_train_raw)
+    X_test = scaler.transform(X_test_raw)
 
     joblib.dump(scaler, SCALER_PATH)
     with open(FEATURE_LIST_PATH, "w") as f:
@@ -117,25 +127,12 @@ def scale_and_split(df: pd.DataFrame):
     print(f"  Saved scaler -> {SCALER_PATH}")
     print(f"  Saved feature column order -> {FEATURE_LIST_PATH}")
 
-    print("\n[STEP 7] Stratified 80/20 train/test split")
-    X_train, X_test, y_train, y_test = train_test_split(
-        X_scaled, y, test_size=0.20, stratify=y, random_state=42
-    )
-    print(f"  Train: {len(X_train):,} | Test: {len(X_test):,}")
-
-    scaled_df = pd.DataFrame(X_scaled, columns=feat_cols)
-    scaled_df["attack_class"] = y
-    return scaled_df, (X_train, X_test, y_train, y_test), feat_cols
+    return (X_train, X_test, y_train, y_test), feat_cols
 
 
-def split_for_clients(df: pd.DataFrame, n: int = NUM_CLIENTS):
-    """IID partition into n client datasets (Substation A/B/C).
-
-    NOTE: this is an IID split for reproducing the report's baseline FL
-    numbers. It does not model realistic per-substation traffic
-    heterogeneity — see README limitations section for a non-IID variant.
-    """
-    print(f"\n[STEP 8] Partitioning into {n} client datasets (IID)")
+def split_for_clients(df: pd.DataFrame, feat_cols: list, n: int = NUM_CLIENTS):
+    """Partition raw cleaned data into n client datasets with per-client local scaling."""
+    print(f"\n[STEP 8] Partitioning into {n} client datasets with local-only scaling")
     df = df.sample(frac=1, random_state=42).reset_index(drop=True)
     chunk = len(df) // n
     client_names = ["client_A", "client_B", "client_C"][:n]
@@ -143,10 +140,19 @@ def split_for_clients(df: pd.DataFrame, n: int = NUM_CLIENTS):
         start = i * chunk
         end = start + chunk if i < n - 1 else len(df)
         part = df.iloc[start:end].copy()
-        tr, te = train_test_split(
+        tr_raw, te_raw = train_test_split(
             part, test_size=0.2, random_state=42, stratify=part["attack_class"]
         )
-        cdir = os.path.join(PROCESSED_DIR, name)
+        local_scaler = StandardScaler()
+        X_tr = local_scaler.fit_transform(tr_raw[feat_cols].values.astype(np.float64))
+        X_te = local_scaler.transform(te_raw[feat_cols].values.astype(np.float64))
+
+        tr = pd.DataFrame(X_tr, columns=feat_cols)
+        tr["attack_class"] = tr_raw["attack_class"].values
+        te = pd.DataFrame(X_te, columns=feat_cols)
+        te["attack_class"] = te_raw["attack_class"].values
+
+        cdir = os.path.join(PROCESSED_DIR, "cicids", name)
         os.makedirs(cdir, exist_ok=True)
         tr.to_csv(os.path.join(cdir, "train.csv"), index=False)
         te.to_csv(os.path.join(cdir, "test.csv"), index=False)
@@ -155,23 +161,21 @@ def split_for_clients(df: pd.DataFrame, n: int = NUM_CLIENTS):
 
 def main():
     print("=" * 70)
-    print("  SMARTGRID SENTINEL — CIC-IDS-2017 PREPROCESSING")
+    print("  SMARTGRID SENTINEL — CIC-IDS-2017 PREPROCESSING (LEAKAGE-FREE)")
     print("=" * 70)
     raw = load_raw()
     cleaned = clean(raw)
-    scaled_df, splits, feat_cols = scale_and_split(cleaned)
-    scaled_df.to_csv(os.path.join(PROCESSED_DIR, "full_processed.csv"), index=False)
-    split_for_clients(scaled_df)
+    splits, feat_cols = scale_and_split(cleaned)
+    split_for_clients(cleaned, feat_cols)
 
     X_train, X_test, y_train, y_test = splits
     np.savez(
-        os.path.join(PROCESSED_DIR, "centralized_split.npz"),
+        os.path.join(PROCESSED_DIR, "cic_centralized_split.npz"),
         X_train=X_train, X_test=X_test, y_train=y_train, y_test=y_test,
     )
-    print("\n[DONE] Preprocessing complete.")
-    print(f"  Full data          : {PROCESSED_DIR}/full_processed.csv")
-    print(f"  Centralized split  : {PROCESSED_DIR}/centralized_split.npz")
-    print(f"  Client partitions  : {PROCESSED_DIR}/client_A|B|C/")
+    print("\n[DONE] CIC-IDS-2017 preprocessing complete.")
+    print(f"  Centralized split  : {PROCESSED_DIR}/cic_centralized_split.npz")
+    print(f"  Client partitions  : {PROCESSED_DIR}/cicids/client_A|B|C/")
 
 
 if __name__ == "__main__":

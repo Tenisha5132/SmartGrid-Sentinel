@@ -1,80 +1,85 @@
 #!/usr/bin/env bash
 # =============================================================================
 # run_full_experiment.sh
-# Single, clean, uninterrupted full experiment run.
-# Seed 42 is baked into every Python module; this script just orchestrates.
-#
+# Clean, uninterrupted full pipeline run (seed=42).
 # Usage: bash run_full_experiment.sh
 # =============================================================================
 
-set -e  # exit immediately on error
+set -e
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-PYTHON="$SCRIPT_DIR/venv/bin/python"
-if [ ! -f "$PYTHON" ]; then
-    echo "[ERROR] venv not found at $SCRIPT_DIR/venv — activate the venv first."
+if [ -x "$SCRIPT_DIR/venv/bin/python" ]; then
+    PYTHON="$SCRIPT_DIR/venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON="$(command -v python3)"
+else
+    echo "[ERROR] No python interpreter found."
     exit 1
 fi
 
+mkdir -p logs results models/saved
+
+SERVER_PID=""
+CLIENT_PIDS=""
+
+cleanup() {
+    for pid in $CLIENT_PIDS $SERVER_PID; do
+        if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+            kill "$pid" 2>/dev/null || true
+        fi
+    done
+}
+trap cleanup EXIT INT TERM
+
 echo "============================================================"
-echo " SmartGrid FL — Full Experiment Run (seed=42)"
+echo " SmartGrid Sentinel — Full 10-Client Pipeline Run ($PYTHON)"
 echo "============================================================"
 
-# ── Step 1: Centralized baseline ─────────────────────────────────────────────
 echo ""
 echo "[1/5] Training centralized baseline (train_baseline.py)..."
 $PYTHON train_baseline.py
-echo "[1/5] DONE"
 
-# ── Step 2: FL training — server + 3 clients (all 10 rounds) ─────────────────
 echo ""
-echo "[2/5] Federated Learning — starting server + 3 clients (10 rounds)..."
-
-# Clear old server log so we can tail cleanly
+echo "[2/5] Federated Learning — starting server + 10 clients (10 rounds)..."
 > logs/server.log
-
-# Start server in background
-$PYTHON server/server.py &
+$PYTHON server/server.py --strategy fedavg --min-clients 10 &
 SERVER_PID=$!
-echo "      server PID=$SERVER_PID"
-sleep 3   # give server a moment to bind the port
 
-# Start all 3 clients in background
-$PYTHON clients/client1.py &
-C1_PID=$!
-$PYTHON clients/client2.py &
-C2_PID=$!
-$PYTHON clients/client3.py &
-C3_PID=$!
-echo "      client PIDs: $C1_PID $C2_PID $C3_PID"
+# Wait up to 20s for port 8080 instead of fixed sleep
+for _ in $(seq 1 40); do
+    if $PYTHON -c "import socket; s=socket.socket(); s.settimeout(0.5); s.connect(('127.0.0.1', 8080)); s.close()" 2>/dev/null; then
+        break
+    fi
+    sleep 0.5
+done
 
-# Wait for all clients to finish (they exit after the server closes)
-wait $C1_PID $C2_PID $C3_PID
-echo "      All clients finished."
+for cid in 1 2 3 4 5 6 7 8 9 10; do
+    $PYTHON clients/base_client.py --id $cid &
+    CLIENT_PIDS="$CLIENT_PIDS $!"
+done
+
+for pid in $CLIENT_PIDS; do
+    wait "$pid"
+done
 wait $SERVER_PID
-echo "[2/5] DONE — fl_metrics.json written"
 
-# ── Step 3: Digital Twin simulation ──────────────────────────────────────────
 echo ""
 echo "[3/5] Running Digital Twin simulation (digital_twin/simulator.py)..."
 $PYTHON digital_twin/simulator.py
-echo "[3/5] DONE — twin_events.json written"
 
-# ── Step 4: Autonomous Response Agent ────────────────────────────────────────
 echo ""
-echo "[4/5] Running ARA agent (ara/agent.py)..."
+echo "[4/5] Running Hysteresis-Hardened ARA (ara/agent.py)..."
 $PYTHON ara/agent.py
-echo "[4/5] DONE — ara_actions.json written"
 
-# ── Step 5: Generate paper figures ───────────────────────────────────────────
 echo ""
-echo "[5/5] Generating paper figures (scripts/generate_paper_figures.py)..."
+echo "[5/5] Generating figures (scripts/generate_paper_figures.py)..."
 $PYTHON scripts/generate_paper_figures.py
-echo "[5/5] DONE"
 
 echo ""
 echo "============================================================"
-echo " All done!  Figures are in results/figures/"
+echo " Done! Figures are in results/figures/"
 echo "============================================================"
 ls -lh results/figures/

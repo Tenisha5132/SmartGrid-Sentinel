@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
-from config.settings import RESULTS_DIR, CLASS_NAMES, NORMAL_LABEL_NAME
+from config.settings import RESULTS_DIR, CLASS_NAMES, NORMAL_LABEL_NAME, NUM_CLIENTS, SUBSTATIONS
 
 FIG_DIR = os.path.join(RESULTS_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
@@ -71,28 +71,29 @@ def fig_confusion_matrix(baseline):
 
 
 # ── Figure 2: Uniform vs. class-weighted loss comparison ────────────────────
-def fig_class_weighting_comparison():
-    # Real, verified numbers from the actual uniform-loss and class-weighted
-    # runs (see README / digest Table I). Not saved to JSON originally, but
-    # not fabricated -- these are the confirmed run outputs.
+def fig_class_weighting_comparison(baseline, journal):
+    if not baseline or not journal or "exp3_hai_baselines" not in journal:
+        return
+    unif = journal["exp3_hai_baselines"]["mlp_uniform_loss"]
+    w = baseline["final_metrics"]
     metrics = ["Accuracy", "Attack\nRecall", "Attack\nPrecision"]
-    uniform = [98.72, 48.63, 89.05]
-    weighted = [98.01, 80.38, 53.54]
+    uniform = [unif["accuracy"] * 100, unif["attack_recall"] * 100, unif["attack_precision"] * 100]
+    weighted = [w["accuracy"] * 100, w["attack_recall"] * 100, w["attack_precision"] * 100]
 
     x = np.arange(len(metrics))
     width = 0.35
-    fig, ax = plt.subplots(figsize=(IEEE_COL_WIDTH, IEEE_COL_WIDTH * 0.8))
+    fig, ax = plt.subplots(figsize=(IEEE_COL_WIDTH, IEEE_COL_WIDTH * 0.85))
     b1 = ax.bar(x - width/2, uniform, width, label="Uniform loss", color="#94a3b8")
     b2 = ax.bar(x + width/2, weighted, width, label="Class-weighted", color="#2563eb")
     ax.set_ylabel("%"); ax.set_xticks(x); ax.set_xticklabels(metrics)
-    ax.set_ylim(0, 110)
-    ax.legend(fontsize=8, loc="upper right")
+    ax.set_ylim(0, 118)
+    ax.legend(fontsize=8, loc="upper center", ncol=2, frameon=True)
     for bars in (b1, b2):
         for bar in bars:
             h = bar.get_height()
             ax.annotate(f"{h:.1f}", (bar.get_x() + bar.get_width()/2, h),
                         ha="center", va="bottom", fontsize=7)
-    ax.set_title("Effect of Class-Weighted Loss on Detection Performance", fontsize=9)
+    ax.set_title("Effect of Class-Weighted Loss (Chronological HAI)", fontsize=9)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "fig_class_weighting.png"), bbox_inches="tight")
     plt.close(fig)
@@ -106,6 +107,8 @@ def fig_fl_convergence(fl):
     rounds = [r["round"] for r in fl["rounds"]]
     acc = [r["accuracy"] * 100 for r in fl["rounds"]]
     f1 = [r["f1"] * 100 for r in fl["rounds"]]
+    strat = fl.get("strategy", "fedavg")
+    n_clients = fl["rounds"][-1].get("clients", NUM_CLIENTS)
 
     fig, ax = plt.subplots(figsize=(IEEE_COL_WIDTH, IEEE_COL_WIDTH * 0.75))
     ax.plot(rounds, acc, marker="o", ms=3.5, label="Accuracy", color="#2563eb")
@@ -113,7 +116,7 @@ def fig_fl_convergence(fl):
     ax.set_xlabel("Communication round"); ax.set_ylabel("%")
     ax.set_xticks(rounds)
     ax.legend(fontsize=8)
-    ax.set_title("Federated Learning Convergence (FedAvg, 3 real clients)", fontsize=9)
+    ax.set_title(f"FL Convergence ({strat}, {n_clients} non-IID clients)", fontsize=9)
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "fig_fl_convergence.png"), bbox_inches="tight")
@@ -151,26 +154,34 @@ def fig_twin_risk_timeline(twin_events):
     print("[OK] fig_twin_risk_timeline.png")
 
 
-# ── Figure 5: ARA isolate/restore timeline ───────────────────────────────────
+# ── Figure 5: ARA isolate/monitor/restore timeline ───────────────────────────
 def fig_ara_timeline(ara_actions):
     if not ara_actions:
         return
-    subs = sorted({a["substation"] for a in ara_actions})
-    fig, ax = plt.subplots(figsize=(IEEE_COL_WIDTH * 1.6, IEEE_COL_WIDTH * 0.55))
+    subs = list(SUBSTATIONS)
+    fig, ax = plt.subplots(figsize=(IEEE_COL_WIDTH * 1.6, IEEE_COL_WIDTH * 0.95))
     y_pos = {s: i for i, s in enumerate(subs)}
+    style_map = {
+        "isolated": ("#dc2626", "s"),
+        "monitor": ("#f59e0b", "^"),
+        "normal": ("#16a34a", "o"),
+    }
     for a in ara_actions:
-        color = "#dc2626" if a["to_state"] == "isolated" else "#16a34a"
-        marker = "s" if a["to_state"] == "isolated" else "o"
-        ax.scatter(a["tick"], y_pos[a["substation"]], color=color, marker=marker, s=60, zorder=5)
-    ax.set_yticks(list(y_pos.values())); ax.set_yticklabels(list(y_pos.keys()))
+        if a["substation"] not in y_pos:
+            y_pos[a["substation"]] = len(y_pos)
+        color, marker = style_map.get(a["to_state"], ("#64748b", "o"))
+        ax.scatter(a["tick"], y_pos[a["substation"]], color=color, marker=marker, s=55, zorder=5)
+    ax.set_yticks(list(y_pos.values())); ax.set_yticklabels(list(y_pos.keys()), fontsize=7.5)
+    ax.set_ylim(-0.6, len(y_pos) - 0.4)
     ax.set_xlabel("Simulation tick")
-    ax.set_title("Autonomous Response Agent: Isolation / Restoration Actions", fontsize=9)
+    ax.set_title(f"Autonomous Response Agent ({len(y_pos)} Substations): Isolation / Monitor / Restore", fontsize=9)
     from matplotlib.lines import Line2D
     legend_elems = [
-        Line2D([0], [0], marker="s", color="w", markerfacecolor="#dc2626", markersize=8, label="Isolated"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="#16a34a", markersize=8, label="Restored"),
+        Line2D([0], [0], marker="s", color="w", markerfacecolor="#dc2626", markersize=7, label="Isolated"),
+        Line2D([0], [0], marker="^", color="w", markerfacecolor="#f59e0b", markersize=7, label="Monitor"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="#16a34a", markersize=7, label="Restored"),
     ]
-    ax.legend(handles=legend_elems, fontsize=8, loc="upper right")
+    ax.legend(handles=legend_elems, fontsize=7.5, loc="upper right", ncol=3)
     ax.grid(alpha=0.3, axis="x")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "fig_ara_timeline.png"), bbox_inches="tight")
@@ -181,11 +192,12 @@ def fig_ara_timeline(ara_actions):
 def main():
     baseline = load("baseline_metrics.json")
     fl = load("fl_metrics.json")
+    journal = load("journal_experiments.json")
     twin_events = load("twin_events.json")
     ara_actions = load("ara_actions.json")
 
     fig_confusion_matrix(baseline)
-    fig_class_weighting_comparison()
+    fig_class_weighting_comparison(baseline, journal)
     fig_fl_convergence(fl)
     fig_twin_risk_timeline(twin_events)
     fig_ara_timeline(ara_actions)
