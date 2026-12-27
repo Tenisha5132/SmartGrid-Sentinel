@@ -1,0 +1,993 @@
+[
+  {
+    "tick": 1,
+    "substation": "SUB-7",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9077506065368652,
+      "risk": 0.09224939346313477,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.047165+00:00"
+  },
+  {
+    "tick": 2,
+    "substation": "SUB-6",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9190198183059692,
+      "risk": 0.08098018169403076,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.047552+00:00"
+  },
+  {
+    "tick": 2,
+    "substation": "SUB-7",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.047918+00:00"
+  },
+  {
+    "tick": 2,
+    "substation": "SUB-8",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.5200353264808655,
+      "risk": 0.4799646735191345,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.048173+00:00"
+  },
+  {
+    "tick": 3,
+    "substation": "SUB-6",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.048363+00:00"
+  },
+  {
+    "tick": 3,
+    "substation": "SUB-7",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.852209746837616,
+      "risk": 0.14779025316238403,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.048644+00:00"
+  },
+  {
+    "tick": 3,
+    "substation": "SUB-8",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.048821+00:00"
+  },
+  {
+    "tick": 4,
+    "substation": "SUB-3",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9156842231750488,
+      "risk": 0.08431577682495117,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049012+00:00"
+  },
+  {
+    "tick": 4,
+    "substation": "SUB-7",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049139+00:00"
+  },
+  {
+    "tick": 4,
+    "substation": "SUB-9",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.8604587316513062,
+      "risk": 0.13954126834869385,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049265+00:00"
+  },
+  {
+    "tick": 5,
+    "substation": "SUB-3",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049411+00:00"
+  },
+  {
+    "tick": 5,
+    "substation": "SUB-9",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049514+00:00"
+  },
+  {
+    "tick": 6,
+    "substation": "SUB-1",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9158754944801331,
+      "risk": 0.08412450551986694,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049620+00:00"
+  },
+  {
+    "tick": 7,
+    "substation": "SUB-1",
+    "from_state": "monitor",
+    "to_state": "isolated",
+    "reason": "1 flagged flows (streak=2), max risk 0.086 > 0.079",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.913568913936615,
+      "risk": 0.08643108606338501,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049757+00:00"
+  },
+  {
+    "tick": 7,
+    "substation": "SUB-6",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.918116569519043,
+      "risk": 0.08188343048095703,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.049874+00:00"
+  },
+  {
+    "tick": 8,
+    "substation": "SUB-6",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050004+00:00"
+  },
+  {
+    "tick": 10,
+    "substation": "SUB-10",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9206295609474182,
+      "risk": 0.07937043905258179,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050170+00:00"
+  },
+  {
+    "tick": 11,
+    "substation": "SUB-4",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.909889817237854,
+      "risk": 0.090110182762146,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050303+00:00"
+  },
+  {
+    "tick": 11,
+    "substation": "SUB-8",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9072784185409546,
+      "risk": 0.09272158145904541,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050395+00:00"
+  },
+  {
+    "tick": 11,
+    "substation": "SUB-10",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050488+00:00"
+  },
+  {
+    "tick": 12,
+    "substation": "SUB-4",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050585+00:00"
+  },
+  {
+    "tick": 12,
+    "substation": "SUB-8",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050679+00:00"
+  },
+  {
+    "tick": 13,
+    "substation": "SUB-1",
+    "from_state": "isolated",
+    "to_state": "normal",
+    "reason": "3 consecutive clean ticks",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 3
+    },
+    "timestamp": "2026-12-27T13:29:38.050781+00:00"
+  },
+  {
+    "tick": 13,
+    "substation": "SUB-3",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9122188687324524,
+      "risk": 0.08778113126754761,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050865+00:00"
+  },
+  {
+    "tick": 14,
+    "substation": "SUB-3",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.050965+00:00"
+  },
+  {
+    "tick": 14,
+    "substation": "SUB-10",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Attack",
+      "confidence": 0.85576993227005,
+      "risk": 0.85576993227005,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051045+00:00"
+  },
+  {
+    "tick": 15,
+    "substation": "SUB-3",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Attack",
+      "confidence": 0.7632948160171509,
+      "risk": 0.7632948160171509,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051137+00:00"
+  },
+  {
+    "tick": 15,
+    "substation": "SUB-4",
+    "from_state": "normal",
+    "to_state": "isolated",
+    "reason": "5 flagged flows (streak=1), max risk 1.000 > 0.079",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": true,
+    "evidence": {
+      "predicted_class": "Attack",
+      "confidence": 1.0,
+      "risk": 1.0,
+      "flagged_count": 5
+    },
+    "timestamp": "2026-12-27T13:29:38.051217+00:00"
+  },
+  {
+    "tick": 15,
+    "substation": "SUB-10",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051313+00:00"
+  },
+  {
+    "tick": 16,
+    "substation": "SUB-3",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051404+00:00"
+  },
+  {
+    "tick": 18,
+    "substation": "SUB-3",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9076322913169861,
+      "risk": 0.09236770868301392,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051531+00:00"
+  },
+  {
+    "tick": 18,
+    "substation": "SUB-8",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Attack",
+      "confidence": 0.8467805981636047,
+      "risk": 0.8467805981636047,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051623+00:00"
+  },
+  {
+    "tick": 19,
+    "substation": "SUB-3",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051721+00:00"
+  },
+  {
+    "tick": 19,
+    "substation": "SUB-4",
+    "from_state": "isolated",
+    "to_state": "normal",
+    "reason": "3 consecutive clean ticks",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 3
+    },
+    "timestamp": "2026-12-27T13:29:38.051797+00:00"
+  },
+  {
+    "tick": 19,
+    "substation": "SUB-8",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.051878+00:00"
+  },
+  {
+    "tick": 20,
+    "substation": "SUB-7",
+    "from_state": "normal",
+    "to_state": "isolated",
+    "reason": "8 flagged flows (streak=1), max risk 1.000 > 0.079",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": true,
+    "evidence": {
+      "predicted_class": "Attack",
+      "confidence": 0.9999834299087524,
+      "risk": 0.9999834299087524,
+      "flagged_count": 8
+    },
+    "timestamp": "2026-12-27T13:29:38.051981+00:00"
+  },
+  {
+    "tick": 20,
+    "substation": "SUB-10",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9007980823516846,
+      "risk": 0.09920191764831543,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.052062+00:00"
+  },
+  {
+    "tick": 21,
+    "substation": "SUB-10",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.052163+00:00"
+  },
+  {
+    "tick": 22,
+    "substation": "SUB-3",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.8677147626876831,
+      "risk": 0.1322852373123169,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.052269+00:00"
+  },
+  {
+    "tick": 23,
+    "substation": "SUB-3",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.052375+00:00"
+  },
+  {
+    "tick": 23,
+    "substation": "SUB-5",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9114131331443787,
+      "risk": 0.08858686685562134,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.052463+00:00"
+  },
+  {
+    "tick": 23,
+    "substation": "SUB-7",
+    "from_state": "isolated",
+    "to_state": "normal",
+    "reason": "3 consecutive clean ticks",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 3
+    },
+    "timestamp": "2026-12-27T13:29:38.052539+00:00"
+  },
+  {
+    "tick": 24,
+    "substation": "SUB-5",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.052634+00:00"
+  },
+  {
+    "tick": 25,
+    "substation": "SUB-1",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.6120457053184509,
+      "risk": 0.3879542946815491,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.052737+00:00"
+  },
+  {
+    "tick": 25,
+    "substation": "SUB-7",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (2 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9055269360542297,
+      "risk": 0.09447306394577026,
+      "flagged_count": 2
+    },
+    "timestamp": "2026-12-27T13:29:38.052847+00:00"
+  },
+  {
+    "tick": 25,
+    "substation": "SUB-10",
+    "from_state": "normal",
+    "to_state": "isolated",
+    "reason": "9 flagged flows (streak=1), max risk 1.000 > 0.079",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": true,
+    "evidence": {
+      "predicted_class": "Attack",
+      "confidence": 1.0,
+      "risk": 1.0,
+      "flagged_count": 9
+    },
+    "timestamp": "2026-12-27T13:29:38.052935+00:00"
+  },
+  {
+    "tick": 26,
+    "substation": "SUB-1",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053036+00:00"
+  },
+  {
+    "tick": 26,
+    "substation": "SUB-7",
+    "from_state": "monitor",
+    "to_state": "isolated",
+    "reason": "1 flagged flows (streak=2), max risk 0.088 > 0.079",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.9119822382926941,
+      "risk": 0.08801776170730591,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053122+00:00"
+  },
+  {
+    "tick": 27,
+    "substation": "SUB-4",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.8777046799659729,
+      "risk": 0.1222953200340271,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053226+00:00"
+  },
+  {
+    "tick": 27,
+    "substation": "SUB-9",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.8778982758522034,
+      "risk": 0.12210172414779663,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053315+00:00"
+  },
+  {
+    "tick": 28,
+    "substation": "SUB-2",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (2 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.8956204652786255,
+      "risk": 0.10437953472137451,
+      "flagged_count": 2
+    },
+    "timestamp": "2026-12-27T13:29:38.053443+00:00"
+  },
+  {
+    "tick": 28,
+    "substation": "SUB-4",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053526+00:00"
+  },
+  {
+    "tick": 28,
+    "substation": "SUB-5",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.8922615647315979,
+      "risk": 0.1077384352684021,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053601+00:00"
+  },
+  {
+    "tick": 28,
+    "substation": "SUB-9",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053678+00:00"
+  },
+  {
+    "tick": 29,
+    "substation": "SUB-2",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053768+00:00"
+  },
+  {
+    "tick": 29,
+    "substation": "SUB-5",
+    "from_state": "monitor",
+    "to_state": "normal",
+    "reason": "clean tick after transient monitor alert",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.053845+00:00"
+  },
+  {
+    "tick": 29,
+    "substation": "SUB-7",
+    "from_state": "isolated",
+    "to_state": "normal",
+    "reason": "3 consecutive clean ticks",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 3
+    },
+    "timestamp": "2026-12-27T13:29:38.053919+00:00"
+  },
+  {
+    "tick": 29,
+    "substation": "SUB-9",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.7752407193183899,
+      "risk": 0.2247592806816101,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.054006+00:00"
+  },
+  {
+    "tick": 30,
+    "substation": "SUB-5",
+    "from_state": "normal",
+    "to_state": "monitor",
+    "reason": "low-count alert (1 flagged flow); monitoring to prevent Self-DoS",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Normal",
+      "confidence": 0.883799135684967,
+      "risk": 0.11620086431503296,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.054117+00:00"
+  },
+  {
+    "tick": 30,
+    "substation": "SUB-9",
+    "from_state": "monitor",
+    "to_state": "isolated",
+    "reason": "1 flagged flows (streak=2), max risk 0.996 > 0.079",
+    "mitre_ics": {
+      "tactic": "Impair Process Control",
+      "technique": "T0831 - Manipulation of Control"
+    },
+    "was_attack_tick": false,
+    "evidence": {
+      "predicted_class": "Attack",
+      "confidence": 0.9964884519577026,
+      "risk": 0.9964884519577026,
+      "flagged_count": 1
+    },
+    "timestamp": "2026-12-27T13:29:38.054202+00:00"
+  },
+  {
+    "tick": 30,
+    "substation": "SUB-10",
+    "from_state": "isolated",
+    "to_state": "normal",
+    "reason": "3 consecutive clean ticks",
+    "mitre_ics": null,
+    "was_attack_tick": false,
+    "evidence": {
+      "clean_streak": 3
+    },
+    "timestamp": "2026-12-27T13:29:38.054282+00:00"
+  }
+]

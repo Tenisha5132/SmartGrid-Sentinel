@@ -1,0 +1,51 @@
+{
+  "final_metrics": {
+    "loss": 0.2309,
+    "accuracy": 0.9722,
+    "f1_weighted": 0.9763,
+    "precision_weighted": 0.9821,
+    "recall_weighted": 0.9722,
+    "attack_recall": 0.6622,
+    "attack_precision": 0.3571,
+    "fpr": 0.022,
+    "roc_auc": 0.8807,
+    "pr_auc": 0.586,
+    "confusion_matrix": [
+      [
+        115808,
+        2609
+      ],
+      [
+        739,
+        1449
+      ]
+    ],
+    "per_class_recall": [
+      0.978,
+      0.6622
+    ],
+    "n_samples": 120605
+  },
+  "history": {
+    "train_loss": [
+      0.4368618859700451,
+      0.33455751808488654
+    ],
+    "train_acc": [
+      0.8686923901393355,
+      0.9351089674883887
+    ],
+    "val_loss": [
+      0.3057,
+      0.2309
+    ],
+    "val_acc": [
+      0.9533,
+      0.9722
+    ]
+  },
+  "class_names": {
+    "0": "Normal",
+    "1": "Attack"
+  }
+}
