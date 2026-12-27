@@ -1,0 +1,61 @@
+{
+ "runs": 3,
+ "total": {
+  "safe": 549,
+  "unsafe": 33,
+  "gate_safe": 365,
+  "gate_unsafe": 0,
+  "base_safe": 549,
+  "base10_safe": 543,
+  "gate_seconds": 64.73628854751587,
+  "spoof_base": 6,
+  "spoof_base5": 1,
+  "spoof_base10": 0,
+  "spoof_gate": 0,
+  "worst_loading": 1.131958259342813
+ },
+ "per_run": [
+  {
+   "safe": 183,
+   "unsafe": 11,
+   "gate_safe": 183,
+   "gate_unsafe": 0,
+   "base_safe": 183,
+   "base10_safe": 182,
+   "gate_seconds": 32.80782604217529,
+   "spoof_base": 2,
+   "spoof_base5": 0,
+   "spoof_base10": 0,
+   "spoof_gate": 0,
+   "worst_loading": 1.1082922994468576
+  },
+  {
+   "safe": 183,
+   "unsafe": 11,
+   "gate_safe": 0,
+   "gate_unsafe": 0,
+   "base_safe": 183,
+   "base10_safe": 179,
+   "gate_seconds": 5.221736669540405,
+   "spoof_base": 2,
+   "spoof_base5": 0,
+   "spoof_base10": 0,
+   "spoof_gate": 0,
+   "worst_loading": 1.131958259342813
+  },
+  {
+   "safe": 183,
+   "unsafe": 11,
+   "gate_safe": 182,
+   "gate_unsafe": 0,
+   "base_safe": 183,
+   "base10_safe": 182,
+   "gate_seconds": 26.70672583580017,
+   "spoof_base": 2,
+   "spoof_base5": 1,
+   "spoof_base10": 0,
+   "spoof_gate": 0,
+   "worst_loading": 1.0882704752206827
+  }
+ ]
+}

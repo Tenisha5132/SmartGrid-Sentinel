@@ -1,0 +1,40 @@
+{
+ "runs": 4,
+ "total": {
+  "certified_1": 128,
+  "certified_2": 109,
+  "forgeries": 216,
+  "vetoed": 3,
+  "vetoed_in_2": 0
+ },
+ "per_run": [
+  {
+   "certified_1": 31,
+   "certified_2": 28,
+   "forgeries": 54,
+   "vetoed": 0,
+   "vetoed_in_2": 0
+  },
+  {
+   "certified_1": 31,
+   "certified_2": 25,
+   "forgeries": 54,
+   "vetoed": 1,
+   "vetoed_in_2": 0
+  },
+  {
+   "certified_1": 33,
+   "certified_2": 29,
+   "forgeries": 54,
+   "vetoed": 2,
+   "vetoed_in_2": 0
+  },
+  {
+   "certified_1": 33,
+   "certified_2": 27,
+   "forgeries": 54,
+   "vetoed": 0,
+   "vetoed_in_2": 0
+  }
+ ]
+}
