@@ -1,0 +1,99 @@
+% Threat model and security analysis. Draft for the TDSC special-issue paper.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\st}{\theta}
+\newcommand{\tst}{\theta^{\star}}
+\newcommand{\Reg}[1]{\Theta_{#1}}
+\begin{document}
+\title{Certified Autonomous Response for Power Grids under Compromised Substations: Threat Model and Security Analysis (Draft)}
+\maketitle
+
+\section{System Model}
+The grid has $n$ buses, a set $\mathcal{L}$ of lines, and a DC power-flow model with state $\st$, the vector of bus angles relative to the slack bus. Injections are $p = B\st$ and line flows are $\varphi(\st) = F\st$. Line $l$ has rating $r_l$, with $r_l=\infty$ if none is given.
+
+Buses are partitioned into $D$ connected \emph{substation areas}. Each meter $i$ belongs to one area $o(i)$ and measures a linear function $h_i^{\top}\st$ of the state. The gate receives the reading vector $z$. It also receives an injection schedule, a box $P=[\underline{p},\overline{p}]$ with one interval per bus.
+
+An \emph{action} $a$ opens one line whose removal keeps the grid connected. Injections do not change, so the flows after the action, $\varphi^a(\st)$, are linear in $\st$. The \emph{response agent} proposes actions. Only the \emph{gate} can send a command to the grid.
+
+\section{Threat Model}
+Let $\tst$ be the true state and $K$ the set of compromised areas. We assume:
+\begin{itemize}
+\item[A1] $|K|\le f$, with $f$ known.
+\item[A2] For $o(i)\notin K$, $z_i=h_i^{\top}\tst+e_i$ with $|e_i|\le\varepsilon$.
+\item[A3] The schedule is authentic and correct: $B\tst\in P$.
+\item[A4] The gate, the network model $(B,F,r)$ and the command path from the gate are trusted.
+\end{itemize}
+For $o(i)\in K$ the adversary chooses $z_i$ freely. It knows the grid, the gate and every honest reading, and its areas can coordinate. It also fully controls the federated detector and the agent, for example through poisoned model updates or prompt injection, so it chooses which action is proposed. A \emph{world} is a tuple $(\tst,K,e,z)$ that satisfies A1--A3. Denial of service on the gate itself and attacks on A4 are out of scope.
+
+\section{The Gate}
+\begin{definition}[Harmful action]
+State $\st$ is \emph{normal} if $|\varphi_l(\st)|\le r_l$ for all $l$. Action $a$ is \emph{harmful} at $\st$ if $\st$ is normal and $|\varphi^a_l(\st)|>r_l$ for some $l$. Let $U_a$ be the set of states at which $a$ is harmful.
+\end{definition}
+\begin{definition}[Consistent region]
+For a set $C$ of areas,
+\[
+\Reg{C}(z)=\{\st : B\st\in P,\ |z_i-h_i^{\top}\st|\le\varepsilon\ \ \forall i:\ o(i)\notin C\}.
+\]
+\end{definition}
+\begin{definition}[Certified response gate]
+At level $f$, the gate releases $a$ on input $(z,P)$ if and only if $\Reg{C}(z)\cap U_a=\emptyset$ for every $C$ with $|C|\le f$.
+\end{definition}
+The schedule constraint applies to every bus, whether or not its area is in $C$. Theorem~\ref{thm:veto} relies on this.
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+If $C\subseteq C'$ then $\Reg{C}(z)\subseteq\Reg{C'}(z)$.
+\end{lemma}
+\begin{proof}
+Every constraint that defines $\Reg{C'}(z)$ also appears in the definition of $\Reg{C}(z)$.
+\end{proof}
+It is therefore enough to test the $\binom{D}{f}$ sets of size exactly $f$ (for $f\le D$). For fixed $C$, $\Reg{C}(z)$ intersected with the normal states is a polyhedron, and $U_a$ is reached if and only if the maximum of $\varphi^a_l$ or $-\varphi^a_l$ over it exceeds $r_l$ for some $l$. This takes at most $2|\mathcal{L}|$ linear programs per set and action.
+
+\section{Security Analysis}
+\begin{theorem}[Soundness]\label{thm:sound}
+Under A1--A4, no action released by the gate at level $f$ is harmful at $\tst$. This holds for every adversarial choice of readings and of proposed action.
+\end{theorem}
+\begin{proof}
+By A2, $|z_i-h_i^{\top}\tst|\le\varepsilon$ for every $i$ with $o(i)\notin K$. By A3, $B\tst\in P$. Hence $\tst\in\Reg{K}(z)$. By A1, $K$ is one of the sets the gate tests. If $a$ is released then $\Reg{K}(z)\cap U_a=\emptyset$, so $\tst\notin U_a$. The argument uses neither how $z_i$ was chosen for $o(i)\in K$ nor how $a$ was chosen.
+\end{proof}
+
+\begin{corollary}[Gaussian noise]
+Let the honest errors be zero-mean Gaussian with standard deviation $\sigma$, let $\varepsilon=\kappa\sigma$, and let there be $m$ meters. For one decision, the conclusion of Theorem~\ref{thm:sound} holds with probability at least $1-2mQ(\kappa)$, where $Q$ is the standard normal tail.
+\end{corollary}
+\begin{proof}
+By the union bound, A2 fails with probability at most $2mQ(\kappa)$.
+\end{proof}
+For $m=85$ and $\kappa=5$ the failure probability is below $5\times10^{-5}$ per decision.
+
+A \emph{single-snapshot gate} is any function $G$ that maps $(z,P,a)$ to release or block, and may depend on the grid model, $\varepsilon$ and $f$. It is \emph{sound} if, in every world, it never releases an action that is harmful at $\tst$.
+\begin{theorem}[Tightness]\label{thm:tight}
+If the certified gate blocks $a$ on input $(z,P)$, then every sound single-snapshot gate blocks $a$ on $(z,P)$.
+\end{theorem}
+\begin{proof}
+Since the gate blocks $a$, there are a set $C$ with $|C|\le f$ and a state $\st'\in\Reg{C}(z)\cap U_a$. Consider the world with true state $\st'$, compromised set $C$ and honest errors $e_i=z_i-h_i^{\top}\st'$ for $o(i)\notin C$, in which the adversary reports $z_i$ for $o(i)\in C$. Then A1 holds, A2 holds because $|e_i|\le\varepsilon$ on $\Reg{C}(z)$, and A3 holds because $B\st'\in P$. The input in this world is $(z,P)$, and $a$ is harmful at $\st'$. A gate that releases $a$ on $(z,P)$ is therefore not sound.
+\end{proof}
+Together, Theorems~\ref{thm:sound} and~\ref{thm:tight} show that the gate is the most permissive sound single-snapshot gate. Releasing more actions requires more information, such as a narrower schedule, protected meters or past readings, or a weaker notion of harm.
+
+\begin{theorem}[Veto resistance]\label{thm:veto}
+Let $2f\le D$. Let $z^0$ be the readings if every area were honest, with all errors bounded by $\varepsilon$. Let $z$ differ from $z^0$ only on meters of a set $K$ with $|K|\le f$. If the gate at level $2f$ releases $a$ on $(z^0,P)$, then the gate at level $f$ releases $a$ on $(z,P)$.
+\end{theorem}
+\begin{proof}
+Take any $C$ with $|C|\le f$. By Lemma~\ref{lem:mono}, $\Reg{C}(z)\subseteq\Reg{C\cup K}(z)$. The set $\Reg{C\cup K}(z)$ uses no reading from $K$, and $z$ and $z^0$ agree elsewhere, so $\Reg{C\cup K}(z)=\Reg{C\cup K}(z^0)$. Since $|C\cup K|\le 2f$, the release at level $2f$ gives $\Reg{C\cup K}(z^0)\cap U_a=\emptyset$. Hence $\Reg{C}(z)\cap U_a=\emptyset$ for every such $C$, and $a$ is released.
+\end{proof}
+The condition is sufficient. We do not claim that it is necessary.
+
+\begin{proposition}[Attribution]
+If $\Reg{C}(z)=\emptyset$ for every $C$ with $|C|\le f$ that does not contain area $d$, then $d$ is compromised.
+\end{proposition}
+\begin{proof}
+As in Theorem~\ref{thm:sound}, $\Reg{K}(z)$ contains $\tst$ and is nonempty. Since $|K|\le f$, $K$ must contain $d$.
+\end{proof}
+
+\section{Scope of the Guarantee}
+The results are for one decision at a time and for the DC model. They cover thermal overload only, not voltage, stability or cascades. After each released action the gate must be run again on new readings and the new topology. If the grid is already overloaded, the definition of harm is not met and the theorems say nothing. Numerically, the certificate holds up to the solver tolerance.
+\end{document}

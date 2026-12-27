@@ -14,17 +14,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CASES = os.path.join(HERE, "..", "..", "dataset", "cases")
 
 
-def setup(case, delta, seed):
+def setup(case, delta, seed, causal, trusted):
     grid = Grid(os.path.join(CASES, f"{case}.m"))
-    gate, rng = Gate(grid, delta), np.random.default_rng(1000 + seed)
+    gate, rng = Gate(grid, delta, causal=causal, trusted=trusted), np.random.default_rng(1000 + seed)
     theta, flow, low, high = gate.operating_point(rng)
     return grid, gate, rng, theta, flow, low, high, np.where(~grid.bridge)[0]
 
 
 def release(args):
     """Safe actions released without attack, and unsafe actions released under an adaptive spoof."""
-    case, delta, seed, f = args
-    g, gate, rng, theta, flow, low, high, lines = setup(case, delta, seed)
+    case, delta, seed, f, *opts = args
+    g, gate, rng, theta, flow, low, high, lines = setup(case, delta, seed, *opts)
     sets, cache, z = compromise_sets(f), {}, gate.measure(theta, rng)
     bad = [k for k in lines if gate.unsafe(flow, k)]
     safe = [k for k in lines if k not in bad]
@@ -54,8 +54,8 @@ def release(args):
 
 def veto(args):
     """One compromised domain forges plausible states to block actions; compare with the 2-domain certificate."""
-    case, delta, seed, _ = args
-    g, gate, rng, theta, flow, low, high, lines = setup(case, delta, seed)
+    case, delta, seed, _, *opts = args
+    g, gate, rng, theta, flow, low, high, lines = setup(case, delta, seed, *opts)
     z, one, two, c1, c2 = gate.measure(theta, rng), compromise_sets(1), compromise_sets(2), {}, {}
     k1 = [k for k in lines if gate.certify(z, k, one, low, high, c1)]
     k2 = {k for k in k1 if gate.certify(z, k, two, low, high, c2)}
@@ -84,12 +84,14 @@ if __name__ == "__main__":
     p.add_argument("delta", type=float)
     p.add_argument("runs", type=int)
     p.add_argument("f", type=int)
+    p.add_argument("--causal", action="store_true", help="certify only that the action causes no overload")
+    p.add_argument("--trusted", type=int, default=0, help="number of hardened meters")
     p.add_argument("--procs", type=int, default=1)
     a = p.parse_args()
     with Pool(a.procs) as pool:
-        rows = pool.map(globals()[a.mode], [(a.case, a.delta, s, a.f) for s in range(a.runs)], chunksize=1)
+        rows = pool.map(globals()[a.mode], [(a.case, a.delta, s, a.f, a.causal, a.trusted) for s in range(a.runs)], chunksize=1)
     total = {k: (max if k == "worst_loading" else sum)(r[k] for r in rows) for k in rows[0]}
-    name = f"{a.mode}_{a.case}_delta{a.delta}_f{a.f}"
+    name = f"{a.mode}_{a.case}_delta{a.delta}_f{a.f}" + "_causal" * a.causal + f"_t{a.trusted}" * bool(a.trusted)
     with open(os.path.join(HERE, "results", name + ".json"), "w") as fh:
         json.dump(dict(runs=a.runs, total=total, per_run=rows), fh, indent=1, default=float)
     print(name, a.runs, total, flush=True)

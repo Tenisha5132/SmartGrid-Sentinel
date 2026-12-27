@@ -14,18 +14,36 @@ from scipy.stats import chi2
 
 SIGMA = 0.01  # meter noise, per unit
 KAPPA = 5.0   # noise is bounded by KAPPA * SIGMA
+TOL = 1e-6    # LP tolerance, per unit: the certificate holds up to this much
 
 
 class Gate:
-    def __init__(self, grid, delta, sigma=SIGMA):
+    def __init__(self, grid, delta, sigma=SIGMA, causal=False, trusted=0):
+        """causal: certify only that the action causes no overload, so states already overloaded are skipped.
+        trusted: number of meters hardened so that no compromised domain can alter them."""
         # One flow meter per line (from end) and one injection meter per bus.
         n = grid.n + grid.L
         self.g, self.delta, self.sigma = grid, delta, sigma
         self.H, self.own = grid.H[:n], grid.own[:n]
-        self.eps = KAPPA * sigma
+        self.eps, self.causal = KAPPA * sigma, causal
         self.W = np.linalg.pinv(self.H)
         self.bdd = np.sqrt(chi2.ppf(0.99, self.H.shape[0] - self.H.shape[1])) * sigma
         self.Bb, self.Bf = grid.Bb[:, grid.ns], grid.Bf[:, grid.ns]
+
+        self.trusted = []
+        for _ in range(trusted):
+            self._harden_one()
+
+    def _harden_one(self):
+        """Greedy: harden the meter that removes the most hidden directions over all 2-domain sets."""
+        gain = np.zeros(len(self.H))
+        for C in compromise_sets(2):
+            N = self.hidden_directions(C)
+            gain += (np.linalg.norm(self.H @ N, axis=1) > 1e-6) if N.shape[1] else 0
+        best = int(np.argmax(gain))
+        self.own = self.own.copy()
+        self.own[best] = -1  # owned by no domain, so it is in every honest set
+        self.trusted.append(best)
 
     @staticmethod
     def _lp(c, A, b):
@@ -72,15 +90,20 @@ class Gate:
         """Region of states consistent with C compromised, or None if C is refuted."""
         g, honest = self.g, ~np.isin(self.own, C)
         Hh, Bb = sp.csr_matrix(self.H[honest]), sp.csr_matrix(self.Bb)
-        A = sp.vstack([Hh, -Hh, Bb, -Bb]).tocsr()
-        b = np.r_[z[honest] + self.eps, -z[honest] + self.eps, high, -low]
+        A = [Hh, -Hh, Bb, -Bb]
+        b = [z[honest] + self.eps, -z[honest] + self.eps, high, -low]
+        if self.causal:
+            rated = np.isfinite(g.rate)
+            Bf = sp.csr_matrix(self.Bf[rated])
+            A, b = A + [Bf, -Bf], b + [g.rate[rated], g.rate[rated]]
+        A, b = sp.vstack(A).tocsr(), np.concatenate(b)
         status = self._lp(np.zeros(A.shape[1]), A, b).status
         if status == 2:
             return None
         if status != 0:
             raise RuntimeError(f"feasibility LP failed with status {status}")
         lo, hi = z[g.n:] - self.eps, z[g.n:] + self.eps
-        for j in np.where(np.isin(g.dom[g.F], C))[0]:
+        for j in np.where(~honest[g.n:])[0]:
             a, c = self._lp(self.Bf[j], A, b), self._lp(-self.Bf[j], A, b)
             lo[j] = a.fun if a.status == 0 else -np.inf
             hi[j] = -c.fun if c.status == 0 else np.inf
@@ -92,12 +115,12 @@ class Gate:
         d = g.LODF[:, k]
         low = lo + np.minimum(d * lo[k], d * hi[k])
         high = hi + np.maximum(d * lo[k], d * hi[k])
-        for j in np.where(~(np.maximum(high, -low) <= g.rate))[0]:  # interval test failed: solve exactly
-            if j == k:
-                continue
+        for j in np.where(~(np.maximum(high, -low) <= g.rate + TOL))[0]:  # interval test failed: solve exactly
+            if j == k or (self.causal and abs(d[j]) * max(abs(lo[k]), abs(hi[k])) <= TOL):
+                continue  # in causal mode a line the action does not touch cannot be overloaded by it
             for sign in (1, -1):
                 r = self._lp(-sign * (self.Bf[j] + d[j] * self.Bf[k]), A, b)
-                if r.status != 0 or -r.fun > g.rate[j]:
+                if r.status != 0 or -r.fun > g.rate[j] + TOL:
                     return False
         return True
 

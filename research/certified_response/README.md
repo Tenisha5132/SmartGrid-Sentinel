@@ -3,9 +3,14 @@
 Checks whether a grid action (opening one line) stays safe when up to `f` of 10 substation domains lie on all their meters.
 `gate.py` holds the gate and the attacker, `grid.py` the DC model and domain split, `run.py` the experiments.
 
-    pip install numpy scipy networkx
-    python run.py release case39 0.3 16 2       # case, schedule band, operating points, f
-    python run.py veto case39 0.15 4 1
+    pip install numpy scipy networkx pytest
+    python run.py release case39 0.3 16 2 --causal   # case, schedule band, operating points, f
+    python run.py veto case39 0.15 4 1 --causal
+    python -m pytest test_gate.py
+
+With `--causal` the gate certifies that the action causes no overload, which is the definition used in
+`paper/security_analysis.tex`. Without it, the gate also blocks when a line it cannot see might already be overloaded.
+`--trusted N` marks N meters as impossible to alter. With `--causal` on the 39-bus case, 6 of them barely helped (417 to 419 of 522).
 
 Fields in `results/*.json` (`total` sums the operating points, `worst_loading` is a maximum):
 
