@@ -81,9 +81,21 @@ class DigitalTwin:
         if not os.path.exists(pool_path):
             raise FileNotFoundError(f"No processed evaluation pool found at {heldout_path}.")
 
-        self.pool = pd.read_csv(pool_path)
-        self.feat_cols = [c for c in self.pool.columns if c != "attack_class"]
-        print(f"[DT] Loaded held-out evaluation pool: {len(self.pool):,} rows from {os.path.basename(pool_path)}")
+        full_pool = pd.read_csv(pool_path)
+        self.feat_cols = [c for c in full_pool.columns if c != "attack_class"]
+
+        # Reserve up to 5,000 stratified/random Normal rows across all HAI captures
+        # strictly for threshold calibration and exclude them from self.pool.
+        normal_idx = full_pool.index[full_pool["attack_class"] == NORMAL_ID].to_numpy()
+        calib_count = min(5000, max(1, len(normal_idx) // 10))
+        calib_rng = np.random.default_rng(SEED)
+        calib_idx = calib_rng.choice(normal_idx, size=calib_count, replace=False)
+        self.calib_pool = full_pool.loc[calib_idx]
+        self.pool = full_pool.drop(index=calib_idx).reset_index(drop=True)
+        print(
+            f"[DT] Loaded held-out pool: {len(self.pool):,} eval rows + "
+            f"{len(self.calib_pool):,} disjoint calibration rows from {os.path.basename(pool_path)}"
+        )
 
         self.physics = IEEE14PhysicsEngine()
         self.injected = {
@@ -92,26 +104,14 @@ class DigitalTwin:
         self.calibrated_threshold = self._calibrate_threshold()
 
     def _calibrate_threshold(self) -> float:
-        """Compute fixed threshold (99th percentile) on disjoint pure-normal calibration pool."""
-        unsup_path = os.path.join(PROCESSED_DIR, "hai_unsupervised_train.npz")
-        if os.path.exists(unsup_path):
-            X_norm = np.load(unsup_path)["X_normal"].astype(np.float32)
-            rng = np.random.default_rng(SEED)
-            idx = rng.choice(len(X_norm), size=min(5000, len(X_norm)), replace=False)
-            X = X_norm[idx]
-            src_label = "disjoint train1..3 Normal flows"
-        else:
-            normal_rows = self.pool[self.pool["attack_class"] == NORMAL_ID]
-            sample = normal_rows.sample(n=min(5000, len(normal_rows)), random_state=SEED)
-            X = sample[self.feat_cols].values.astype(np.float32)
-            src_label = "held-out Normal flows"
-
+        """Compute fixed threshold (99th percentile) on disjoint Normal calibration rows."""
+        X = self.calib_pool[self.feat_cols].values.astype(np.float32)
         probs = self.model.predict_proba(X)
         risks = 1.0 - probs[:, NORMAL_ID]
         threshold = float(np.percentile(risks, CALIBRATION_PERCENTILE))
         print(
             f"[DT] Calibrated threshold (p{CALIBRATION_PERCENTILE} on "
-            f"{len(X)} {src_label}): {threshold:.4f}"
+            f"{len(X)} disjoint Normal flows): {threshold:.4f}"
         )
         return threshold
 

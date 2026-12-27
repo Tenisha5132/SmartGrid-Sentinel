@@ -172,16 +172,16 @@ def fig_ara_timeline(ara_actions):
         color, marker = style_map.get(a["to_state"], ("#64748b", "o"))
         ax.scatter(a["tick"], y_pos[a["substation"]], color=color, marker=marker, s=55, zorder=5)
     ax.set_yticks(list(y_pos.values())); ax.set_yticklabels(list(y_pos.keys()), fontsize=7.5)
-    ax.set_ylim(-0.6, len(y_pos) - 0.4)
+    ax.set_ylim(-0.6, len(y_pos) - 0.3)
     ax.set_xlabel("Simulation tick")
-    ax.set_title(f"Autonomous Response Agent ({len(y_pos)} Substations): Isolation / Monitor / Restore", fontsize=9)
+    ax.set_title(f"Autonomous Response Agent ({len(y_pos)} Substations): Isolation / Monitor / Restore", fontsize=9, pad=22)
     from matplotlib.lines import Line2D
     legend_elems = [
         Line2D([0], [0], marker="s", color="w", markerfacecolor="#dc2626", markersize=7, label="Isolated"),
         Line2D([0], [0], marker="^", color="w", markerfacecolor="#f59e0b", markersize=7, label="Monitor"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#16a34a", markersize=7, label="Restored"),
     ]
-    ax.legend(handles=legend_elems, fontsize=7.5, loc="upper right", ncol=3)
+    ax.legend(handles=legend_elems, fontsize=7.5, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, frameon=True)
     ax.grid(alpha=0.3, axis="x")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "fig_ara_timeline.png"), bbox_inches="tight")

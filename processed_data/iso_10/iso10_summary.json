@@ -1,0 +1,224 @@
+{
+  "clients": {
+    "client_1": {
+      "iso": "nyiso_N.Y.C.",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1110
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 300
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 285
+        }
+      }
+    },
+    "client_2": {
+      "iso": "nyiso_LONGIL",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1109
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 295
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 294
+        }
+      }
+    },
+    "client_3": {
+      "iso": "nyiso_WEST",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1106
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 300
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 304
+        }
+      }
+    },
+    "client_4": {
+      "iso": "nyiso_CENTRL",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1107
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 312
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 289
+        }
+      }
+    },
+    "client_5": {
+      "iso": "caiso_PGE-TAC",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1107
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 294
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 308
+        }
+      }
+    },
+    "client_6": {
+      "iso": "caiso_SCE-TAC",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1106
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 295
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 295
+        }
+      }
+    },
+    "client_7": {
+      "iso": "caiso_NEVP",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1107
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 296
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 302
+        }
+      }
+    },
+    "client_8": {
+      "iso": "pjm_AEP",
+      "raw_hourly_rows": 8735,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6090,
+          "attack_rows": 1100
+        },
+        "val": {
+          "rows": 1286,
+          "attack_rows": 284
+        },
+        "test": {
+          "rows": 1287,
+          "attack_rows": 298
+        }
+      }
+    },
+    "client_9": {
+      "iso": "pjm_DOM",
+      "raw_hourly_rows": 8735,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6090,
+          "attack_rows": 1105
+        },
+        "val": {
+          "rows": 1286,
+          "attack_rows": 294
+        },
+        "test": {
+          "rows": 1287,
+          "attack_rows": 315
+        }
+      }
+    },
+    "client_10": {
+      "iso": "pjm_CE",
+      "raw_hourly_rows": 8735,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6090,
+          "attack_rows": 1100
+        },
+        "val": {
+          "rows": 1286,
+          "attack_rows": 324
+        },
+        "test": {
+          "rows": 1287,
+          "attack_rows": 281
+        }
+      }
+    }
+  }
+}

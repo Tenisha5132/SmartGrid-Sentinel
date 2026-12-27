@@ -39,7 +39,7 @@ sys.path.insert(0, BASE_DIR)
 
 from ara.agent import AutonomousResponseAgent
 from clients.base_client import apply_dp_noise, compute_dp_epsilon, poison_weights
-from config.settings import MODELS_DIR, PROCESSED_DIR, RESULTS_DIR
+from config.settings import DT_FLOWS_PER_TICK, MODELS_DIR, PROCESSED_DIR, RESULTS_DIR, SUBSTATIONS
 from digital_twin.ieee14_physics import IEEE14PhysicsEngine
 from models.nn_model import (
     DEVICE,
@@ -750,9 +750,10 @@ def exp6_ara_and_overhead():
     hardened.run(twin_events)
     hardened_sum = hardened.summary()
 
+    flows_per_tick = DT_FLOWS_PER_TICK * len(SUBSTATIONS)
     m_hai = SmartGridModelWrapper(client_id="bench-hai", input_dim=79, num_classes=2)
     hai_bytes = sum(w.nbytes for w in m_hai.get_weights())
-    X_tick = np.random.default_rng(42).normal(size=(45, 79)).astype(np.float32)
+    X_tick = np.random.default_rng(42).normal(size=(flows_per_tick, 79)).astype(np.float32)
     _ = m_hai.predict_proba(X_tick)
     t0 = time.perf_counter()
     for _ in range(100):
@@ -769,12 +770,14 @@ def exp6_ara_and_overhead():
     return {
         "ara_ablation": {"naive_single_flow": naive_sum, "hysteresis_hardened": hardened_sum},
         "overhead": {
+            "num_substations": len(SUBSTATIONS),
+            "flows_per_tick": int(flows_per_tick),
             "hai_mlp_bytes_per_client_round": int(hai_bytes),
             "hai_mlp_kb_per_client_round": round(hai_bytes / 1024.0, 2),
             "iso_mlp_bytes_per_client_round": int(iso_bytes),
             "iso_mlp_kb_per_client_round": round(iso_bytes / 1024.0, 2),
-            "dt_tick_45_flows_latency_ms": round(ms_per_tick, 3),
-            "per_flow_latency_ms": round(ms_per_tick / 45.0, 4),
+            "dt_tick_latency_ms": round(ms_per_tick, 3),
+            "per_flow_latency_ms": round(ms_per_tick / flows_per_tick, 4),
         },
     }
 
