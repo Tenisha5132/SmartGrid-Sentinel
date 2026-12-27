@@ -1,0 +1,139 @@
+[2026-12-27T13:19:06Z] [SERVER] ========================================================
+[2026-12-27T13:19:06Z] [SERVER] SMARTGRID FL SERVER STARTING
+[2026-12-27T13:19:06Z] [SERVER] Address    : 127.0.0.1:8080
+[2026-12-27T13:19:06Z] [SERVER] Strategy   : fedavg
+[2026-12-27T13:19:06Z] [SERVER] FL Rounds  : 10
+[2026-12-27T13:19:06Z] [SERVER] Min clients: 10
+[2026-12-27T13:19:06Z] [SERVER] ========================================================
+[2026-12-27T13:19:06Z] [SERVER] SmartGridFedAvg initialized (strategy=fedavg)
+[2026-12-27T13:19:18Z] [SERVER] Round 01 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:18Z] [SERVER]   Client 1 | samples=27420 | acc=0.9658 | f1=0.9761 | atk_rec=0.9167
+[2026-12-27T13:19:18Z] [SERVER]   Client 2 | samples=27420 | acc=0.8776 | f1=0.9114 | atk_rec=0.7808
+[2026-12-27T13:19:18Z] [SERVER]   Client 3 | samples=27420 | acc=0.9800 | f1=0.9701 | atk_rec=0.0000
+[2026-12-27T13:19:18Z] [SERVER]   Client 4 | samples=54300 | acc=0.9645 | f1=0.9580 | atk_rec=0.2075
+[2026-12-27T13:19:18Z] [SERVER]   Client 5 | samples=22100 | acc=0.9685 | f1=0.9593 | atk_rec=0.0000
+[2026-12-27T13:19:18Z] [SERVER]   Client 6 | samples=22100 | acc=0.9090 | f1=0.9291 | atk_rec=0.5542
+[2026-12-27T13:19:18Z] [SERVER]   Client 7 | samples=17900 | acc=0.9809 | f1=0.9714 | atk_rec=0.0000
+[2026-12-27T13:19:18Z] [SERVER]   Client 8 | samples=20700 | acc=0.3397 | f1=0.4875 | atk_rec=0.2941
+[2026-12-27T13:19:18Z] [SERVER]   Client 9 | samples=19580 | acc=0.9763 | f1=0.9743 | atk_rec=0.5838
+[2026-12-27T13:19:18Z] [SERVER]   Client 10 | samples=27420 | acc=0.9475 | f1=0.9466 | atk_rec=0.4325
+[2026-12-27T13:19:19Z] [SERVER] Round 01 aggregation complete.
+[2026-12-27T13:19:19Z] [SERVER] Round 01 EVAL | Acc=0.9793 | F1=0.9735 | AtkRec=0.3292 | PR-AUC=0.4957 | FPR=0.0016 | clients=10
+[2026-12-27T13:19:21Z] [SERVER] Round 02 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:21Z] [SERVER]   Client 1 | samples=20700 | acc=0.8663 | f1=0.9037 | atk_rec=0.1843
+[2026-12-27T13:19:21Z] [SERVER]   Client 2 | samples=19580 | acc=0.9784 | f1=0.9765 | atk_rec=0.6073
+[2026-12-27T13:19:21Z] [SERVER]   Client 3 | samples=22100 | acc=0.9134 | f1=0.9322 | atk_rec=0.5851
+[2026-12-27T13:19:21Z] [SERVER]   Client 4 | samples=27420 | acc=0.9780 | f1=0.9691 | atk_rec=0.0000
+[2026-12-27T13:19:21Z] [SERVER]   Client 5 | samples=27420 | acc=0.9268 | f1=0.9399 | atk_rec=0.5419
+[2026-12-27T13:19:21Z] [SERVER]   Client 6 | samples=17900 | acc=0.9809 | f1=0.9714 | atk_rec=0.0000
+[2026-12-27T13:19:21Z] [SERVER]   Client 7 | samples=22100 | acc=0.4547 | f1=0.6094 | atk_rec=0.0000
+[2026-12-27T13:19:21Z] [SERVER]   Client 8 | samples=27420 | acc=0.9835 | f1=0.9863 | atk_rec=0.7083
+[2026-12-27T13:19:21Z] [SERVER]   Client 9 | samples=54300 | acc=0.9721 | f1=0.9681 | atk_rec=0.3650
+[2026-12-27T13:19:21Z] [SERVER]   Client 10 | samples=27420 | acc=0.9117 | f1=0.9217 | atk_rec=0.4274
+[2026-12-27T13:19:21Z] [SERVER] Round 02 aggregation complete.
+[2026-12-27T13:19:21Z] [SERVER] Round 02 EVAL | Acc=0.9598 | F1=0.9648 | AtkRec=0.4309 | PR-AUC=0.5233 | FPR=0.0252 | clients=10
+[2026-12-27T13:19:23Z] [SERVER] Round 03 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:23Z] [SERVER]   Client 1 | samples=27420 | acc=0.9801 | f1=0.9848 | atk_rec=0.9583
+[2026-12-27T13:19:23Z] [SERVER]   Client 2 | samples=22100 | acc=0.8985 | f1=0.9224 | atk_rec=0.5232
+[2026-12-27T13:19:23Z] [SERVER]   Client 3 | samples=27420 | acc=0.9471 | f1=0.9461 | atk_rec=0.4239
+[2026-12-27T13:19:23Z] [SERVER]   Client 4 | samples=17900 | acc=0.9809 | f1=0.9714 | atk_rec=0.0000
+[2026-12-27T13:19:23Z] [SERVER]   Client 5 | samples=27420 | acc=0.9800 | f1=0.9701 | atk_rec=0.0000
+[2026-12-27T13:19:23Z] [SERVER]   Client 6 | samples=19580 | acc=0.9846 | f1=0.9839 | atk_rec=0.7435
+[2026-12-27T13:19:23Z] [SERVER]   Client 7 | samples=22100 | acc=0.4105 | f1=0.5675 | atk_rec=0.0000
+[2026-12-27T13:19:23Z] [SERVER]   Client 8 | samples=54300 | acc=0.9751 | f1=0.9727 | atk_rec=0.4688
+[2026-12-27T13:19:23Z] [SERVER]   Client 9 | samples=27420 | acc=0.8978 | f1=0.9223 | atk_rec=0.5887
+[2026-12-27T13:19:23Z] [SERVER]   Client 10 | samples=20700 | acc=0.9286 | f1=0.9433 | atk_rec=0.5137
+[2026-12-27T13:19:23Z] [SERVER] Round 03 aggregation complete.
+[2026-12-27T13:19:23Z] [SERVER] Round 03 EVAL | Acc=0.9463 | F1=0.9555 | AtkRec=0.4445 | PR-AUC=0.5168 | FPR=0.0391 | clients=10
+[2026-12-27T13:19:25Z] [SERVER] Round 04 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:25Z] [SERVER]   Client 1 | samples=27420 | acc=0.9545 | f1=0.9579 | atk_rec=0.5148
+[2026-12-27T13:19:25Z] [SERVER]   Client 2 | samples=17900 | acc=0.9809 | f1=0.9714 | atk_rec=0.0000
+[2026-12-27T13:19:25Z] [SERVER]   Client 3 | samples=20700 | acc=0.3904 | f1=0.5382 | atk_rec=0.4902
+[2026-12-27T13:19:25Z] [SERVER]   Client 4 | samples=27420 | acc=0.9472 | f1=0.9458 | atk_rec=0.4103
+[2026-12-27T13:19:25Z] [SERVER]   Client 5 | samples=27420 | acc=0.9624 | f1=0.9742 | atk_rec=0.9833
+[2026-12-27T13:19:25Z] [SERVER]   Client 6 | samples=22100 | acc=0.9465 | f1=0.9522 | atk_rec=0.4923
+[2026-12-27T13:19:25Z] [SERVER]   Client 7 | samples=19580 | acc=0.9849 | f1=0.9842 | atk_rec=0.7513
+[2026-12-27T13:19:25Z] [SERVER]   Client 8 | samples=54300 | acc=0.9836 | f1=0.9825 | atk_rec=0.6362
+[2026-12-27T13:19:25Z] [SERVER]   Client 9 | samples=27420 | acc=0.9788 | f1=0.9695 | atk_rec=0.0000
+[2026-12-27T13:19:25Z] [SERVER]   Client 10 | samples=22100 | acc=0.6906 | f1=0.7965 | atk_rec=0.0000
+[2026-12-27T13:19:25Z] [SERVER] Round 04 aggregation complete.
+[2026-12-27T13:19:25Z] [SERVER] Round 04 EVAL | Acc=0.9508 | F1=0.9592 | AtkRec=0.4597 | PR-AUC=0.5416 | FPR=0.0346 | clients=10
+[2026-12-27T13:19:27Z] [SERVER] Round 05 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:27Z] [SERVER]   Client 1 | samples=22100 | acc=0.6767 | f1=0.7869 | atk_rec=0.0000
+[2026-12-27T13:19:27Z] [SERVER]   Client 2 | samples=27420 | acc=0.9760 | f1=0.9818 | atk_rec=0.7750
+[2026-12-27T13:19:27Z] [SERVER]   Client 3 | samples=27420 | acc=0.9182 | f1=0.9342 | atk_rec=0.5197
+[2026-12-27T13:19:27Z] [SERVER]   Client 4 | samples=17900 | acc=0.9883 | f1=0.9859 | atk_rec=0.3960
+[2026-12-27T13:19:27Z] [SERVER]   Client 5 | samples=19580 | acc=0.9849 | f1=0.9842 | atk_rec=0.7487
+[2026-12-27T13:19:27Z] [SERVER]   Client 6 | samples=20700 | acc=0.3575 | f1=0.5008 | atk_rec=0.6353
+[2026-12-27T13:19:27Z] [SERVER]   Client 7 | samples=22100 | acc=0.8983 | f1=0.9207 | atk_rec=0.3808
+[2026-12-27T13:19:27Z] [SERVER]   Client 8 | samples=27420 | acc=0.9774 | f1=0.9688 | atk_rec=0.0000
+[2026-12-27T13:19:27Z] [SERVER]   Client 9 | samples=54300 | acc=0.9864 | f1=0.9854 | atk_rec=0.6725
+[2026-12-27T13:19:27Z] [SERVER]   Client 10 | samples=27420 | acc=0.8873 | f1=0.9062 | atk_rec=0.4342
+[2026-12-27T13:19:27Z] [SERVER] Round 05 aggregation complete.
+[2026-12-27T13:19:27Z] [SERVER] Round 05 EVAL | Acc=0.9795 | F1=0.9766 | AtkRec=0.4596 | PR-AUC=0.5475 | FPR=0.0051 | clients=10
+[2026-12-27T13:19:29Z] [SERVER] Round 06 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:29Z] [SERVER]   Client 1 | samples=22100 | acc=0.9115 | f1=0.9297 | atk_rec=0.4675
+[2026-12-27T13:19:29Z] [SERVER]   Client 2 | samples=27420 | acc=0.9663 | f1=0.9766 | atk_rec=1.0000
+[2026-12-27T13:19:29Z] [SERVER]   Client 3 | samples=27420 | acc=0.9002 | f1=0.9144 | atk_rec=0.4308
+[2026-12-27T13:19:29Z] [SERVER]   Client 4 | samples=17900 | acc=0.9881 | f1=0.9855 | atk_rec=0.3826
+[2026-12-27T13:19:29Z] [SERVER]   Client 5 | samples=54300 | acc=0.9878 | f1=0.9872 | atk_rec=0.7225
+[2026-12-27T13:19:29Z] [SERVER]   Client 6 | samples=20700 | acc=0.3562 | f1=0.4995 | atk_rec=0.6275
+[2026-12-27T13:19:29Z] [SERVER]   Client 7 | samples=22100 | acc=0.5896 | f1=0.7232 | atk_rec=0.0000
+[2026-12-27T13:19:29Z] [SERVER]   Client 8 | samples=19580 | acc=0.9817 | f1=0.9813 | atk_rec=0.7513
+[2026-12-27T13:19:29Z] [SERVER]   Client 9 | samples=27420 | acc=0.9553 | f1=0.9579 | atk_rec=0.4828
+[2026-12-27T13:19:29Z] [SERVER]   Client 10 | samples=27420 | acc=0.9770 | f1=0.9686 | atk_rec=0.0000
+[2026-12-27T13:19:29Z] [SERVER] Round 06 aggregation complete.
+[2026-12-27T13:19:29Z] [SERVER] Round 06 EVAL | Acc=0.9808 | F1=0.9777 | AtkRec=0.4722 | PR-AUC=0.5481 | FPR=0.0041 | clients=10
+[2026-12-27T13:19:31Z] [SERVER] Round 07 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:31Z] [SERVER]   Client 1 | samples=22100 | acc=0.9155 | f1=0.9326 | atk_rec=0.5015
+[2026-12-27T13:19:31Z] [SERVER]   Client 2 | samples=17900 | acc=0.9872 | f1=0.9840 | atk_rec=0.3289
+[2026-12-27T13:19:31Z] [SERVER]   Client 3 | samples=54300 | acc=0.9857 | f1=0.9846 | atk_rec=0.6562
+[2026-12-27T13:19:31Z] [SERVER]   Client 4 | samples=20700 | acc=0.4117 | f1=0.5581 | atk_rec=0.6157
+[2026-12-27T13:19:31Z] [SERVER]   Client 5 | samples=27420 | acc=0.9063 | f1=0.9180 | atk_rec=0.4154
+[2026-12-27T13:19:31Z] [SERVER]   Client 6 | samples=19580 | acc=0.9715 | f1=0.9724 | atk_rec=0.7513
+[2026-12-27T13:19:31Z] [SERVER]   Client 7 | samples=27420 | acc=0.9747 | f1=0.9674 | atk_rec=0.0000
+[2026-12-27T13:19:31Z] [SERVER]   Client 8 | samples=22100 | acc=0.9606 | f1=0.9553 | atk_rec=0.0000
+[2026-12-27T13:19:31Z] [SERVER]   Client 9 | samples=27420 | acc=0.9601 | f1=0.9729 | atk_rec=1.0000
+[2026-12-27T13:19:31Z] [SERVER]   Client 10 | samples=27420 | acc=0.9702 | f1=0.9689 | atk_rec=0.4828
+[2026-12-27T13:19:31Z] [SERVER] Round 07 aggregation complete.
+[2026-12-27T13:19:31Z] [SERVER] Round 07 EVAL | Acc=0.9810 | F1=0.9779 | AtkRec=0.4657 | PR-AUC=0.5500 | FPR=0.0037 | clients=10
+[2026-12-27T13:19:33Z] [SERVER] Round 08 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:33Z] [SERVER]   Client 1 | samples=17900 | acc=0.9883 | f1=0.9859 | atk_rec=0.3960
+[2026-12-27T13:19:33Z] [SERVER]   Client 2 | samples=20700 | acc=0.3988 | f1=0.5445 | atk_rec=0.6431
+[2026-12-27T13:19:33Z] [SERVER]   Client 3 | samples=19580 | acc=0.9764 | f1=0.9768 | atk_rec=0.7749
+[2026-12-27T13:19:33Z] [SERVER]   Client 4 | samples=27420 | acc=0.9564 | f1=0.9584 | atk_rec=0.4704
+[2026-12-27T13:19:33Z] [SERVER]   Client 5 | samples=22100 | acc=0.8947 | f1=0.9207 | atk_rec=0.0000
+[2026-12-27T13:19:33Z] [SERVER]   Client 6 | samples=54300 | acc=0.9875 | f1=0.9868 | atk_rec=0.7212
+[2026-12-27T13:19:33Z] [SERVER]   Client 7 | samples=27420 | acc=0.9168 | f1=0.9248 | atk_rec=0.4171
+[2026-12-27T13:19:33Z] [SERVER]   Client 8 | samples=27420 | acc=0.9728 | f1=0.9804 | atk_rec=1.0000
+[2026-12-27T13:19:33Z] [SERVER]   Client 9 | samples=22100 | acc=0.8948 | f1=0.9183 | atk_rec=0.3560
+[2026-12-27T13:19:33Z] [SERVER]   Client 10 | samples=27420 | acc=0.9789 | f1=0.9695 | atk_rec=0.0000
+[2026-12-27T13:19:33Z] [SERVER] Round 08 aggregation complete.
+[2026-12-27T13:19:33Z] [SERVER] Round 08 EVAL | Acc=0.9791 | F1=0.9760 | AtkRec=0.4491 | PR-AUC=0.5264 | FPR=0.0051 | clients=10
+[2026-12-27T13:19:35Z] [SERVER] Round 09 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:35Z] [SERVER]   Client 1 | samples=20700 | acc=0.3941 | f1=0.5392 | atk_rec=0.6706
+[2026-12-27T13:19:35Z] [SERVER]   Client 2 | samples=27420 | acc=0.9369 | f1=0.9374 | atk_rec=0.3778
+[2026-12-27T13:19:35Z] [SERVER]   Client 3 | samples=27420 | acc=0.9800 | f1=0.9701 | atk_rec=0.0000
+[2026-12-27T13:19:35Z] [SERVER]   Client 4 | samples=54300 | acc=0.9863 | f1=0.9854 | atk_rec=0.6763
+[2026-12-27T13:19:35Z] [SERVER]   Client 5 | samples=22100 | acc=0.9598 | f1=0.9549 | atk_rec=0.0000
+[2026-12-27T13:19:35Z] [SERVER]   Client 6 | samples=17900 | acc=0.9883 | f1=0.9859 | atk_rec=0.3960
+[2026-12-27T13:19:35Z] [SERVER]   Client 7 | samples=19580 | acc=0.9797 | f1=0.9795 | atk_rec=0.7513
+[2026-12-27T13:19:35Z] [SERVER]   Client 8 | samples=27420 | acc=0.9552 | f1=0.9701 | atk_rec=0.9917
+[2026-12-27T13:19:35Z] [SERVER]   Client 9 | samples=27420 | acc=0.9673 | f1=0.9668 | atk_rec=0.4926
+[2026-12-27T13:19:35Z] [SERVER]   Client 10 | samples=22100 | acc=0.9090 | f1=0.9253 | atk_rec=0.2601
+[2026-12-27T13:19:35Z] [SERVER] Round 09 aggregation complete.
+[2026-12-27T13:19:35Z] [SERVER] Round 09 EVAL | Acc=0.9730 | F1=0.9732 | AtkRec=0.4639 | PR-AUC=0.5399 | FPR=0.0118 | clients=10
+[2026-12-27T13:19:38Z] [SERVER] Round 10 | Aggregating 10 clients via fedavg (0 failures)
+[2026-12-27T13:19:38Z] [SERVER]   Client 1 | samples=54300 | acc=0.9856 | f1=0.9845 | atk_rec=0.6562
+[2026-12-27T13:19:38Z] [SERVER]   Client 2 | samples=17900 | acc=0.9885 | f1=0.9861 | atk_rec=0.4027
+[2026-12-27T13:19:38Z] [SERVER]   Client 3 | samples=22100 | acc=0.9725 | f1=0.9613 | atk_rec=0.0000
+[2026-12-27T13:19:38Z] [SERVER]   Client 4 | samples=27420 | acc=0.8936 | f1=0.9104 | atk_rec=0.4427
+[2026-12-27T13:19:38Z] [SERVER]   Client 5 | samples=22100 | acc=0.8804 | f1=0.9102 | atk_rec=0.4025
+[2026-12-27T13:19:38Z] [SERVER]   Client 6 | samples=20700 | acc=0.3743 | f1=0.5186 | atk_rec=0.6549
+[2026-12-27T13:19:38Z] [SERVER]   Client 7 | samples=27420 | acc=0.9106 | f1=0.9289 | atk_rec=0.4704
+[2026-12-27T13:19:38Z] [SERVER]   Client 8 | samples=27420 | acc=0.9800 | f1=0.9701 | atk_rec=0.0000
+[2026-12-27T13:19:38Z] [SERVER]   Client 9 | samples=27420 | acc=0.9731 | f1=0.9803 | atk_rec=0.8917
+[2026-12-27T13:19:38Z] [SERVER]   Client 10 | samples=19580 | acc=0.9816 | f1=0.9812 | atk_rec=0.7513
+[2026-12-27T13:19:38Z] [SERVER] Round 10 aggregation complete.
+[2026-12-27T13:19:38Z] [SERVER] Round 10 EVAL | Acc=0.9801 | F1=0.9770 | AtkRec=0.4535 | PR-AUC=0.5367 | FPR=0.0043 | clients=10
+[2026-12-27T13:19:38Z] [SERVER] FL training complete. Model -> /home/jagapathi/Pictures/sem6/sem6/projects/SmartGrid-Sentinel-main/models/saved/fl_global.pt | Metrics -> /home/jagapathi/Pictures/sem6/sem6/projects/SmartGrid-Sentinel-main/results/fl_metrics.json

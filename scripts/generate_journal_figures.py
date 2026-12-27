@@ -145,7 +145,8 @@ def fig_ara_selfdos_ablation(data):
     ax1.set_xticks(x)
     ax1.set_xticklabels(["Total Isolations", "False Isolations"], fontsize=8)
     ax1.set_ylabel("Count")
-    ax1.set_ylim(0, 8)
+    ymax = max(v_naive[:2] + v_hard[:2] + [4])
+    ax1.set_ylim(0, ymax * 1.35)
     for bars in (b1, b2):
         for b in bars:
             ax1.annotate(f"{int(b.get_height())}", (b.get_x() + b.get_width() / 2, b.get_height()),
@@ -158,10 +159,10 @@ def fig_ara_selfdos_ablation(data):
         ax2.annotate(f"{b.get_height():.1f}%", (b.get_x() + b.get_width() / 2, b.get_height()),
                      ha="center", va="bottom", fontsize=8)
     ax2.set_ylabel("Self-DoS Rate (%)")
-    ax2.set_ylim(0, 82)
+    ax2.set_ylim(0, max(v_naive[2], v_hard[2], 10) * 1.18)
     ax2.grid(axis="y", alpha=0.3)
 
-    fig.suptitle("ARA Self-DoS Mitigation Ablation (30-Tick Digital Twin)", fontsize=9.5)
+    fig.suptitle("ARA Self-DoS Mitigation Ablation (10-Substation Digital Twin)", fontsize=9.5)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "fig_ara_selfdos_ablation.png"), bbox_inches="tight")
     plt.close(fig)

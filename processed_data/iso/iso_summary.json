@@ -1,0 +1,94 @@
+{
+  "features": [
+    "total_load_mw",
+    "load_diff_1",
+    "load_diff_2",
+    "load_pct_change_1",
+    "load_roll_mean_6",
+    "load_roll_std_6",
+    "load_roll_mean_24",
+    "load_roll_std_24",
+    "load_residual_24",
+    "subzone_dispersion",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "attack_classes": {
+    "0": "Normal",
+    "1": "FDIA",
+    "2": "Scaling",
+    "3": "Replay",
+    "4": "Spike"
+  },
+  "train_attacks_enabled": true,
+  "clients": {
+    "nyiso": {
+      "iso": "nyiso",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1107
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 315
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 287
+        }
+      }
+    },
+    "caiso": {
+      "iso": "caiso",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1107
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 287
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 301
+        }
+      }
+    },
+    "pjm": {
+      "iso": "pjm",
+      "raw_hourly_rows": 8783,
+      "time_span": {
+        "start": "2024-01-01T00:00:00",
+        "end": "2024-12-31T23:00:00"
+      },
+      "splits": {
+        "train": {
+          "rows": 6124,
+          "attack_rows": 1108
+        },
+        "val": {
+          "rows": 1293,
+          "attack_rows": 301
+        },
+        "test": {
+          "rows": 1294,
+          "attack_rows": 296
+        }
+      }
+    }
+  }
+}

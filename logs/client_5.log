@@ -1,0 +1,12 @@
+[2026-12-27T13:19:14Z] [CLIENT-5] Data loaded | train=54,300 | test=23,400 | attack=none | dp_clip=0.0 dp_sigma=0.0
+[2026-12-27T13:19:18Z] [CLIENT-5] round 1 | acc=0.9645 | f1=0.958 | atk_rec=0.2075 | pr_auc=0.4512
+[2026-12-27T13:19:21Z] [CLIENT-5] round 2 | acc=0.9721 | f1=0.9681 | atk_rec=0.365 | pr_auc=0.5774
+[2026-12-27T13:19:23Z] [CLIENT-5] round 3 | acc=0.9751 | f1=0.9727 | atk_rec=0.4688 | pr_auc=0.6824
+[2026-12-27T13:19:25Z] [CLIENT-5] round 4 | acc=0.9836 | f1=0.9825 | atk_rec=0.6362 | pr_auc=0.7349
+[2026-12-27T13:19:27Z] [CLIENT-5] round 5 | acc=0.9864 | f1=0.9854 | atk_rec=0.6725 | pr_auc=0.7736
+[2026-12-27T13:19:29Z] [CLIENT-5] round 6 | acc=0.9878 | f1=0.9872 | atk_rec=0.7225 | pr_auc=0.7901
+[2026-12-27T13:19:31Z] [CLIENT-5] round 7 | acc=0.9857 | f1=0.9846 | atk_rec=0.6562 | pr_auc=0.7801
+[2026-12-27T13:19:33Z] [CLIENT-5] round 8 | acc=0.9875 | f1=0.9868 | atk_rec=0.7212 | pr_auc=0.7557
+[2026-12-27T13:19:35Z] [CLIENT-5] round 9 | acc=0.9863 | f1=0.9854 | atk_rec=0.6763 | pr_auc=0.791
+[2026-12-27T13:19:38Z] [CLIENT-5] round 10 | acc=0.9856 | f1=0.9845 | atk_rec=0.6562 | pr_auc=0.7934
+[2026-12-27T13:19:38Z] [CLIENT-5] FL training complete.
