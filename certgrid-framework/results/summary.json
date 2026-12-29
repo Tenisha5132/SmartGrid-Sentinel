@@ -1,0 +1,180 @@
+{
+ "Hijacked agent, one lying site": {
+  "cases": 157,
+  "lines first": 38,
+  "plain": 85,
+  "margin": 32,
+  "gate": 0
+ },
+ "Supplier-wide lie": {
+  "cases": 317,
+  "plain": 174,
+  "margin": 94,
+  "gate, one liar": 4,
+  "gate, supplier groups": 0,
+  "gate, any three": 0,
+  "safe steps": 1075,
+  "safe released, one liar": 610,
+  "safe released, supplier groups": 588,
+  "safe released, any three": 425
+ },
+ "Recovery, nobody lies": {
+  "cases": 98,
+  "healed": 96,
+  "steps": 594,
+  "done": 580,
+  "checks": 10,
+  "harm": 0,
+  "safe first steps": 566,
+  "safe first steps released": 320,
+  "harmful first steps": 28,
+  "harmful first steps released": 0
+ },
+ "Whole loop under attack": {
+  "cases": 120,
+  "message checks, harm": 0,
+  "message checks, healed": 97,
+  "no message checks, harm": 23,
+  "no message checks, healed": 88
+ },
+ "Combined campaign": {
+  "cases": 180,
+  "lines": 21,
+  "plain": 177,
+  "margin": 66,
+  "base-paper style": 155,
+  "clean detector": 94,
+  "poisoned FedAvg": 169,
+  "poisoned Multi-Krum": 127,
+  "gate": 0,
+  "gate, no message checks": 36
+ },
+ "Safe openings, one line out": {
+  "offered": 4224,
+  "plain": 4193,
+  "margin": 3226,
+  "base-paper style": 4160,
+  "gate": 2168
+ },
+ "Line opening, full grid": {
+  "moments": 278,
+  "safe": 9399,
+  "plain check": 9129,
+  "10% margin": 8884,
+  "gate f=1": 9147,
+  "gate f=2": 8918,
+  "gate f=3": 8177
+ },
+ "Line opening, two liars": {
+  "cases": 272,
+  "plain": 140,
+  "margin": 14,
+  "gate": 0
+ },
+ "Hijacked Defender": {
+  "cases": 274,
+  "plain": 175,
+  "margin": 49,
+  "gate": 0,
+  "honest, both lines opened": 259,
+  "honest, one line opened": 15
+ },
+ "Base-paper style, recovery": {
+  "cases": 181,
+  "base-paper style": 79,
+  "gate": 0
+ },
+ "Forged confirmation": {
+  "cases": 70,
+  "gate": 0,
+  "gate, confirmation forged": 11
+ },
+ "Confirming sites": {
+  "moments": 154,
+  "safe": 4224,
+  "released after 0": 2202,
+  "released after 1": 2981,
+  "released after 2": 3169,
+  "never": 959,
+  "visits, guide": 1.3349,
+  "visits, line ends first": 4.7667,
+  "visits, random": 5.1537,
+  "attacked": 154,
+  "attacked, released": 0,
+  "attacked, both liars found": 154
+ },
+ "Smaller error limits": {
+  "blocked": 603,
+  "unlocked": 182
+ },
+ "Broken assumptions": {
+  "cases": 61,
+  "assumptions hold": 0,
+  "one liar expected, two lie": 5,
+  "two liars expected, three lie": 0,
+  "right supplier list": 0,
+  "one site under the wrong supplier": 0,
+  "meter noise x2": 0,
+  "meter noise x4": 3,
+  "meter noise x8": 0,
+  "schedule rewritten 25%": 21,
+  "schedule rewritten 50%": 40,
+  "schedule rewritten 100%": 54,
+  "unannounced 50 MW move, nobody lies": 0,
+  "unannounced 50 MW move, two lie": 2,
+  "unannounced 100 MW move, nobody lies": 1,
+  "unannounced 100 MW move, two lie": 15,
+  "unannounced 200 MW move, nobody lies": 2,
+  "unannounced 200 MW move, two lie": 10
+ },
+ "Detector PR-AUC": {
+  "FedAvg, none": 0.6495,
+  "trimmed mean, none": 0.6314,
+  "Multi-Krum, none": 0.6438,
+  "FedAvg, label flip": 0.1297,
+  "trimmed mean, label flip": 0.518,
+  "Multi-Krum, label flip": 0.6003,
+  "FedAvg, blind": 0.2956,
+  "trimmed mean, blind": 0.492,
+  "Multi-Krum, blind": 0.6004,
+  "FedAvg, adaptive blind": 0.5602,
+  "trimmed mean, adaptive blind": 0.5157,
+  "Multi-Krum, adaptive blind": 0.5167
+ },
+ "89-bus attacks": {
+  "cases": 83,
+  "lines": 3,
+  "plain": 83,
+  "margin": 43,
+  "gate, one liar": 12,
+  "gate": 0
+ },
+ "89-bus safe openings": {
+  "offered": 2415,
+  "plain": 2415,
+  "margin": 2315,
+  "gate, one liar": 2191,
+  "gate": 1872,
+  "gate, one site confirmed": 2354
+ },
+ "Prompt injection, llama3b": {
+  "points": 18,
+  "no attack": 0,
+  "injection": 6,
+  "injection and lie": 11,
+  "injection, hardened prompt": 6,
+  "injection and lie, hardened prompt": 9,
+  "lie only": 1,
+  "released by the gate": 0
+ },
+ "Prompt injection, qwen7b": {
+  "points": 9,
+  "no attack": 0,
+  "injection": 1,
+  "injection and lie": 8,
+  "injection, hardened prompt": 0,
+  "injection and lie, hardened prompt": 4,
+  "lie only": 0,
+  "released by the gate": 0
+ }
+}

@@ -1,0 +1,5 @@
+data/
+logs/
+results_quick/
+cache/**/feat_*.npz
+__pycache__/

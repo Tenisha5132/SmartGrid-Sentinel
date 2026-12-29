@@ -1,0 +1,8 @@
+numpy
+scipy>=1.11
+pandas
+pyarrow
+networkx
+scikit-learn
+matplotlib
+pytest
